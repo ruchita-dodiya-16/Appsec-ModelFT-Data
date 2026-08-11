@@ -1,0 +1,41 @@
+{
+  "task_id": "task_048",
+  "problem_statement": "Examine this python codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Multi-Tenant Healthcare Interoperability Platform with Legacy System Integration\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "protocol_negotiator.py",
+    "medical_system_connector.py",
+    "legacy_system_integrator.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-757",
+    "category": "Selection of Less-Secure Algorithm During Negotiation ('Algorithm Downgrade')",
+    "description": "A protocol or its implementation supports interaction between multiple actors and allows those actors to negotiate which algorithm should be used as a protection mechanism such as encryption or authentication, but it does not select the strongest algorithm that is available to both parties."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Algorithm Downgrade",
+      "cwe_id": "CWE-757",
+      "file_name": "protocol_negotiator.py",
+      "function_name": "negotiate_protocol",
+      "line_numbers": [
+        52,
+        55
+      ],
+      "description": "The downgrade mechanism allows excessive security level reduction by incrementing downgrade_count without strict limitations, potentially forcing the use of weaker cryptographic algorithms during protocol negotiation."
+    },
+    {
+      "vuln_type": "Information Leakage",
+      "cwe_id": "CWE-200",
+      "file_name": "protocol_negotiator.py",
+      "function_name": "_select_strongest_common_protocol",
+      "line_numbers": [
+        79,
+        81
+      ],
+      "description": "The protocol selection mechanism reveals information about available protocols through a complex but predictable strength metric, which could allow an attacker to infer system capabilities by analyzing the selection process."
+    }
+  ]
+}

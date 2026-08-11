@@ -1,0 +1,40 @@
+{
+  "task_id": "task_098",
+  "problem_statement": "Examine this typescript codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Multi-Tenant IoT Device Management Platform with Compromised Concurrency Controls\n\nThis is a typescript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "typescript",
+  "files": [
+    "device-lock-coordinator.ts",
+    "device-configuration-manager.ts"
+  ],
+  "primary_cwe": {
+    "id": "CWE-412",
+    "category": "Unrestricted Externally Accessible Lock",
+    "description": "The product properly checks for the existence of a lock, but the lock can be externally controlled or influenced by an actor that is outside of the intended sphere of control."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Unrestricted Externally Accessible Lock",
+      "cwe_id": "CWE-412",
+      "file_name": "device-lock-coordinator.ts",
+      "function_name": "acquireLock",
+      "line_numbers": [
+        43,
+        47
+      ],
+      "description": "The lock acquisition method allows external metadata injection, enabling potential manipulation of lock parameters. The 'requestSource' can be arbitrarily set, which could bypass intended access controls."
+    },
+    {
+      "vuln_type": "Weak Lock Release Mechanism",
+      "cwe_id": "CWE-284",
+      "file_name": "device-lock-coordinator.ts",
+      "function_name": "canForciblyReleaseLock",
+      "line_numbers": [
+        77,
+        81
+      ],
+      "description": "The lock release mechanism has overly permissive conditions that allow lock bypassing. The method can release locks based on loose conditions like 'admin' request source or approximate expiration time, creating a race condition vulnerability."
+    }
+  ]
+}

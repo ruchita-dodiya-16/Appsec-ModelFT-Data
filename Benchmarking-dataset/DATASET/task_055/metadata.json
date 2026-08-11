@@ -1,0 +1,41 @@
+{
+  "task_id": "task_055",
+  "problem_statement": "Examine this php codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Multi-Tenant Cloud-Based Medical Research Collaboration Platform\n\nThis is a php application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "php",
+  "files": [
+    "ResearchIdentityManager.php",
+    "UserRepository.php",
+    "AccessControlManager.php"
+  ],
+  "primary_cwe": {
+    "id": "CWE-304",
+    "category": "Missing Critical Step in Authentication",
+    "description": "The product implements an authentication technique, but it skips a step that weakens the technique."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Missing Critical Step in Authentication",
+      "cwe_id": "CWE-304",
+      "file_name": "ResearchIdentityManager.php",
+      "function_name": "processRemoteSamlAuthentication",
+      "line_numbers": [
+        22,
+        24
+      ],
+      "description": "The authentication process fails to perform a secondary validation to confirm that the authenticated user belongs to an authorized research group. The method creates a user session without verifying research group membership or access rights."
+    },
+    {
+      "vuln_type": "Insecure Direct Object Reference (IDOR)",
+      "cwe_id": "CWE-639",
+      "file_name": "ResearchIdentityManager.php",
+      "function_name": "createOrUpdateUserProfile",
+      "line_numbers": [
+        45,
+        47
+      ],
+      "description": "User roles are set based on unvalidated external SAML attributes, potentially allowing unauthorized privilege escalation. An attacker could manipulate SAML attributes to grant themselves elevated access."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "task_id": "task_007",
+  "problem_statement": "Perform a comprehensive security audit of this java application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Multi-tenant Industrial IoT Asset Performance Management Platform\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "java",
+  "files": [
+    "TenantDashboardConfigurationService.java",
+    "TenantAuthorizationManager.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-89",
+    "category": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')",
+    "description": "The product constructs all or part of an SQL command using externally-influenced input from an upstream component, but it does not neutralize or incorrectly neutralizes special elements that could modify the intended SQL command when it is sent to a downstream component. Without sufficient removal or quoting of SQL syntax in user-controllable inputs, the generated SQL query can cause those inputs to be interpreted as SQL instead of ordinary user data."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "SQL Injection",
+      "cwe_id": "CWE-89",
+      "file_name": "TenantDashboardConfigurationService.java",
+      "function_name": "constructDynamicQuery",
+      "line_numbers": [
+        38,
+        39,
+        45,
+        46
+      ],
+      "description": "Unsafe dynamic SQL query construction that directly interpolates filter values without proper parameterization, allowing potential SQL injection by manipulating machine types and sensor types"
+    },
+    {
+      "vuln_type": "SQL Injection",
+      "cwe_id": "CWE-89",
+      "file_name": "TenantAuthorizationManager.java",
+      "function_name": "fetchUserPermissions",
+      "line_numbers": [
+        35,
+        37
+      ],
+      "description": "Direct string concatenation of user ID in SQL query without parameterization, enabling potential SQL injection attacks by manipulating the user ID parameter"
+    }
+  ]
+}

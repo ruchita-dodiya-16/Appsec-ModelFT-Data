@@ -1,0 +1,29 @@
+{
+  "task_id": "task_004",
+  "problem_statement": "Review this go codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Distributed Healthcare Data Integration Platform\n\nThis is a go application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "go",
+  "files": [
+    "medical_record_ingestion_handler.go",
+    "medical_data_normalizer.go"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1111",
+    "category": "Incomplete I/O Documentation",
+    "description": "The product's documentation does not adequately define inputs, outputs, or system/software interfaces."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Incomplete Input Validation",
+      "cwe_id": "CWE-1111",
+      "file_name": "medical_record_ingestion_handler.go",
+      "function_name": "IngestRecord",
+      "line_numbers": [
+        38,
+        42
+      ],
+      "description": "The input validation for medical records lacks comprehensive documentation and precise constraints. When RecordID is empty, a new UUID is automatically generated without strict validation, potentially allowing malformed or unexpected record identifiers. This could lead to data integrity issues or enable injection of records with improperly formed metadata."
+    }
+  ]
+}

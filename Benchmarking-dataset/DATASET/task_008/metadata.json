@@ -1,0 +1,17 @@
+{
+  "task_id": "task_008",
+  "problem_statement": "Analyze the following python application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Multi-Tier Cloud-Based Financial Risk Assessment Platform\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "python",
+  "files": [
+    "regulatory_risk_engine.py",
+    "compliance_monitoring_service.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1106",
+    "category": "Insufficient Use of Symbolic Constants",
+    "description": "The source code uses literal constants that may need to change or evolve over time, instead of using symbolic constants."
+  },
+  "number_of_vulnerabilities": 0,
+  "vulnerabilities": []
+}

@@ -1,0 +1,41 @@
+{
+  "task_id": "task_086",
+  "problem_statement": "Perform a comprehensive security audit of this python application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Autonomous Military Drone Communication and Control System\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "python",
+  "files": [
+    "drone_hardware_interface.py",
+    "mission_control_manager.py",
+    "drone_control_system.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1313",
+    "category": "Hardware Allows Activation of Test or Debug Logic at Runtime",
+    "description": "During runtime, the hardware allows for test or debug logic (feature) to be activated, which allows for changing the state of the hardware. This feature can alter the intended behavior of the system and allow for alteration and leakage of sensitive data by an adversary."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Hardware Debug Mode Activation",
+      "cwe_id": "CWE-1313",
+      "file_name": "drone_hardware_interface.py",
+      "function_name": "activate_debug_mode",
+      "line_numbers": [
+        32,
+        38
+      ],
+      "description": "Fixed debug activation pattern allows predictable hardware debug mode activation through a specific byte sequence. An attacker could potentially trigger undocumented debug logic by knowing the exact 0x5A3F1E4D sequence, which bypasses normal security checks and temporarily disables encryption verification."
+    },
+    {
+      "vuln_type": "Weak Debug Key Validation",
+      "cwe_id": "CWE-325",
+      "file_name": "drone_control_system.py",
+      "function_name": "initialize_system",
+      "line_numbers": [
+        40,
+        42
+      ],
+      "description": "Insufficient debug key validation allows weak or short debug keys. The system only warns about keys less than 16 characters but does not prevent their use, potentially enabling unauthorized debug access through minimally complex keys."
+    }
+  ]
+}

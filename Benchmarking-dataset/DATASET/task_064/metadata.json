@@ -1,0 +1,17 @@
+{
+  "task_id": "task_064",
+  "problem_statement": "Review this python codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Multi-Tenant Medical Research Data Archival Platform\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "python",
+  "files": [
+    "genomic_path_resolver.py",
+    "research_data_manager.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-41",
+    "category": "Improper Resolution of Path Equivalence",
+    "description": "The product is vulnerable to file system contents disclosure through path equivalence. Path equivalence involves the use of special characters in file and directory names. The associated manipulations are intended to generate multiple names for the same object."
+  },
+  "number_of_vulnerabilities": 0,
+  "vulnerabilities": []
+}

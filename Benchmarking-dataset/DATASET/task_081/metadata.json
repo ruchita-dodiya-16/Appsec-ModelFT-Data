@@ -1,0 +1,40 @@
+{
+  "task_id": "task_081",
+  "problem_statement": "Review this go codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Multi-Tenant Cloud-Based Scientific Data Processing Platform\n\nThis is a go application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "go",
+  "files": [
+    "genomic_job_scheduler.go",
+    "research_group_manager.go"
+  ],
+  "primary_cwe": {
+    "id": "CWE-272",
+    "category": "Least Privilege Violation",
+    "description": "The elevated privilege level required to perform operations such as chroot() should be dropped immediately after the operation is performed."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Least Privilege Violation",
+      "cwe_id": "CWE-272",
+      "file_name": "genomic_job_scheduler.go",
+      "function_name": "createIsolatedEnvironment",
+      "line_numbers": [
+        27,
+        29
+      ],
+      "description": "Root privileges are not dropped after chroot() operation, allowing potential unauthorized access and privilege escalation throughout job lifecycle"
+    },
+    {
+      "vuln_type": "Path Traversal",
+      "cwe_id": "CWE-22",
+      "file_name": "genomic_job_scheduler.go",
+      "function_name": "generateUnsafeJobIdentifier",
+      "line_numbers": [
+        54,
+        56
+      ],
+      "description": "Unsafe string concatenation in job path generation enables potential path traversal by manipulating job identifiers"
+    }
+  ]
+}

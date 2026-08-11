@@ -1,0 +1,41 @@
+{
+  "task_id": "task_042",
+  "problem_statement": "Perform a comprehensive security audit of this python application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Legacy Medical Device Configuration Interface in Hospital Network Management System\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "python",
+  "files": [
+    "device_configuration_manager.py",
+    "medical_device_authenticator.py",
+    "legacy_device_configuration_interface.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-448",
+    "category": "Obsolete Feature in UI",
+    "description": "A UI function is obsolete and the product does not warn the user."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Obsolete Feature in UI",
+      "cwe_id": "CWE-448",
+      "file_name": "device_configuration_manager.py",
+      "line_numbers": [
+        52,
+        54
+      ],
+      "function_name": "configure_device",
+      "description": "Legacy device configuration interface allows configuring outdated protocol versions without explicit security warnings, potentially exposing the system to security risks from obsolete communication methods."
+    },
+    {
+      "vuln_type": "Weak Token Generation",
+      "cwe_id": "CWE-326",
+      "file_name": "device_configuration_manager.py",
+      "line_numbers": [
+        82,
+        85
+      ],
+      "function_name": "generate_device_token",
+      "description": "Weak token generation using predictable elements like device ID and IP address, allowing potential token prediction and unauthorized device access."
+    }
+  ]
+}

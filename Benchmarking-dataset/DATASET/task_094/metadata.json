@@ -1,0 +1,17 @@
+{
+  "task_id": "task_094",
+  "problem_statement": "Examine this typescript codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: High-Frequency Financial Trading Platform Signal Processing Engine\n\nThis is a typescript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "typescript",
+  "files": [
+    "market_packet_decoder.ts",
+    "market_data_socket_handler.ts"
+  ],
+  "primary_cwe": {
+    "id": "CWE-805",
+    "category": "Buffer Access with Incorrect Length Value",
+    "description": "The product uses a sequential operation to read or write a buffer, but it uses an incorrect length value that causes it to access memory that is outside of the bounds of the buffer."
+  },
+  "number_of_vulnerabilities": 0,
+  "vulnerabilities": []
+}

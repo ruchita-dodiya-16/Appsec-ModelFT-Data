@@ -1,0 +1,41 @@
+{
+  "task_id": "task_024",
+  "problem_statement": "Analyze the following go application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Multi-Tenant Cloud Orchestration Platform with Distributed Workflow Engine\n\nThis is a go application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "go",
+  "files": [
+    "cloud_workflow_orchestrator.go",
+    "network_configuration_service.go",
+    "authentication_microservice.go"
+  ],
+  "primary_cwe": {
+    "id": "CWE-705",
+    "category": "Incorrect Control Flow Scoping",
+    "description": "The product does not properly return control flow to the proper location after it has completed a task or detected an unusual condition."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Incorrect Control Flow Scoping",
+      "cwe_id": "CWE-705",
+      "file_name": "cloud_workflow_orchestrator.go",
+      "function_name": "InitiateProvisioning",
+      "line_numbers": [
+        45,
+        51
+      ],
+      "description": "Inconsistent error handling allows partial workflow advancement without proper rollback, potentially leaving system in an undefined state. The retry mechanism and error propagation can cause unintended state transitions."
+    },
+    {
+      "vuln_type": "Information Leakage / Token Generation Weakness",
+      "cwe_id": "CWE-200",
+      "file_name": "authentication_microservice.go",
+      "function_name": "GenerateToken",
+      "line_numbers": [
+        132,
+        135
+      ],
+      "description": "Token generation reveals internal tenant information through predictable base64 encoding, potentially exposing sensitive metadata about tenant authentication attempts and timestamp information."
+    }
+  ]
+}

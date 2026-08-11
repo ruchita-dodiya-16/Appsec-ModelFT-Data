@@ -1,0 +1,51 @@
+{
+  "task_id": "task_014",
+  "problem_statement": "Examine this javascript codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Industrial IoT Fleet Management Platform with Insecure Device Communication\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "javascript",
+  "files": [
+    "telemetry_transmission_service.js",
+    "device_configuration_manager.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1428",
+    "category": "Reliance on HTTP instead of HTTPS",
+    "description": "The product provides or relies on use of HTTP communications when HTTPS is available."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Insecure Communication",
+      "cwe_id": "CWE-1428",
+      "file_name": "telemetry_transmission_service.js",
+      "function_name": "transmitTelemetry",
+      "line_numbers": [
+        26,
+        27
+      ],
+      "description": "Uses unencrypted HTTP for sensitive telemetry transmission, exposing data to potential interception and manipulation"
+    },
+    {
+      "vuln_type": "Weak Authentication",
+      "cwe_id": "CWE-287",
+      "file_name": "telemetry_transmission_service.js",
+      "function_name": "generateWeakAuthToken",
+      "line_numbers": [
+        50,
+        52
+      ],
+      "description": "Generates predictable authentication tokens using MD5 hash with weak entropy, enabling potential device impersonation"
+    },
+    {
+      "vuln_type": "Information Disclosure",
+      "cwe_id": "CWE-209",
+      "file_name": "telemetry_transmission_service.js",
+      "function_name": "logDetailedError",
+      "line_numbers": [
+        78,
+        82
+      ],
+      "description": "Logs extensive error details including system context and stack traces, potentially revealing sensitive system information"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": "task_005",
+  "problem_statement": "Examine this python codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Multi-Tenant Healthcare Analytics Platform with Input Interpretation Vulnerability\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "python",
+  "files": [
+    "telemetry_normalizer.py",
+    "telemetry_router.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-115",
+    "category": "Misinterpretation of Input",
+    "description": "The product misinterprets an input, whether from an attacker or another product, in a security-relevant fashion."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Input Misinterpretation",
+      "cwe_id": "CWE-115",
+      "file_name": "telemetry_normalizer.py",
+      "function_name": "_parse_flexible_numeric",
+      "line_numbers": [
+        93,
+        97
+      ],
+      "description": "The _parse_flexible_numeric method uses overly permissive numeric parsing that can silently misinterpret input values. By removing non-numeric characters and attempting float conversion, the method can transform medical metrics in unexpected ways, potentially causing critical misrepresentations of patient health data."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "task_id": "task_006",
+  "problem_statement": "Examine this python codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Multi-Region Healthcare Management Platform with Federated Authentication\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "federated_identity_provider.py",
+    "healthcare_synchronization_service.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-303",
+    "category": "Incorrect Implementation of Authentication Algorithm",
+    "description": "The requirements for the product dictate the use of an established authentication algorithm, but the implementation of the algorithm is incorrect."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Incorrect Authentication Algorithm Implementation",
+      "cwe_id": "CWE-303",
+      "file_name": "federated_identity_provider.py",
+      "function_name": "generate_authentication_token",
+      "line_numbers": [
+        35,
+        37
+      ],
+      "description": "Weak pseudo-random number generation for nonce and salt creation, using a predictable seed derived from current time. This allows potential token prediction and replay attacks."
+    },
+    {
+      "vuln_type": "Broken Access Control",
+      "cwe_id": "CWE-284",
+      "file_name": "healthcare_synchronization_service.py",
+      "function_name": "_authorize_record_access",
+      "line_numbers": [
+        44,
+        47
+      ],
+      "description": "Overly permissive role-based access control without granular record-level permissions. Any user with an admin/physician/researcher role can access any medical record."
+    }
+  ]
+}

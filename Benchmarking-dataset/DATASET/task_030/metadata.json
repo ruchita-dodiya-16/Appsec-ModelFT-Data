@@ -1,0 +1,53 @@
+{
+  "task_id": "task_030",
+  "problem_statement": "Examine this python codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: High-Performance Global Trading Platform Rate Limiter\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "distributed_rate_limiter.py",
+    "trading_request_handler.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-609",
+    "category": "Double-Checked Locking",
+    "description": "The product uses double-checked locking to access a resource without the overhead of explicit synchronization, but the locking is insufficient."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Double-Checked Locking Vulnerability",
+      "cwe_id": "CWE-609",
+      "file_name": "distributed_rate_limiter.py",
+      "line_numbers": [
+        29,
+        30,
+        36,
+        37
+      ],
+      "function_name": "__init__",
+      "description": "Unsafe double-checked locking implementation in singleton initialization allows potential race conditions where multiple instances might be created or partially initialized"
+    },
+    {
+      "vuln_type": "Shared Memory Race Condition",
+      "cwe_id": "CWE-362",
+      "file_name": "distributed_rate_limiter.py",
+      "line_numbers": [
+        41,
+        43
+      ],
+      "function_name": "__init__",
+      "description": "Unsafe shared memory initialization without proper synchronization could lead to concurrent access issues and potential memory corruption"
+    },
+    {
+      "vuln_type": "Thread Safety Violation",
+      "cwe_id": "CWE-413",
+      "file_name": "trading_request_handler.py",
+      "line_numbers": [
+        53,
+        55
+      ],
+      "function_name": "process_trading_request",
+      "description": "Lack of thread-safe access to shared rate limiter introduces potential race conditions in request rate tracking"
+    }
+  ]
+}

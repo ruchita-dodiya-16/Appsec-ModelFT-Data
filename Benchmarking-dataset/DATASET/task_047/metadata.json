@@ -1,0 +1,40 @@
+{
+  "task_id": "task_047",
+  "problem_statement": "Examine this python codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Large-Scale Genomic Data Processing Pipeline with Vulnerable Temporary File Handling\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "python",
+  "files": [
+    "genomic_alignment_service.py",
+    "genomic_workflow_coordinator.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-377",
+    "category": "Insecure Temporary File",
+    "description": "Creating and using insecure temporary files can leave application and system data vulnerable to attack."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Insecure Temporary File",
+      "cwe_id": "CWE-377",
+      "file_name": "genomic_alignment_service.py",
+      "function_name": "generate_temp_filepath",
+      "line_numbers": [
+        36,
+        39
+      ],
+      "description": "Predictable temporary file path generation with weak UUID-based naming, allowing potential file path prediction and race condition attacks"
+    },
+    {
+      "vuln_type": "Information Exposure",
+      "cwe_id": "CWE-200",
+      "file_name": "genomic_workflow_coordinator.py",
+      "function_name": "_store_results",
+      "line_numbers": [
+        132,
+        137
+      ],
+      "description": "Storing processing results with potentially sensitive metadata in world-readable JSON files, risking information disclosure"
+    }
+  ]
+}

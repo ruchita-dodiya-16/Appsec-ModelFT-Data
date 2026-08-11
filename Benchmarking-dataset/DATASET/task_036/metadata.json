@@ -1,0 +1,51 @@
+{
+  "task_id": "task_036",
+  "problem_statement": "Analyze the following go application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Multi-Tenant Healthcare Data Aggregation Platform\n\nThis is a go application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "go",
+  "files": [
+    "data_ingestion_service.go",
+    "ml_deployment_authenticator.go"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1125",
+    "category": "Excessive Attack Surface",
+    "description": "The product has an attack surface whose quantitative measurement exceeds a desirable maximum."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Information Disclosure",
+      "cwe_id": "CWE-200",
+      "file_name": "data_ingestion_service.go",
+      "line_numbers": [
+        31,
+        35
+      ],
+      "function_name": "IngestDataFromSource",
+      "description": "Direct API key transmission without additional sanitization or encryption, potentially exposing authentication credentials"
+    },
+    {
+      "vuln_type": "Excessive Attack Surface",
+      "cwe_id": "CWE-1125",
+      "file_name": "ml_deployment_authenticator.go",
+      "line_numbers": [
+        77,
+        83
+      ],
+      "function_name": "AllocateModelResources",
+      "description": "Dynamic resource allocation with minimal validation, allowing potential runtime configuration of unsafe resources"
+    },
+    {
+      "vuln_type": "Log Injection",
+      "cwe_id": "CWE-117",
+      "file_name": "data_ingestion_service.go",
+      "line_numbers": [
+        120,
+        126
+      ],
+      "function_name": "LogDataIngestionEvent",
+      "description": "Unvalidated logging of potentially sensitive medical research data directly to a log file"
+    }
+  ]
+}

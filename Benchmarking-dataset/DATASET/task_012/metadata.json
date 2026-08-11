@@ -1,0 +1,41 @@
+{
+  "task_id": "task_012",
+  "problem_statement": "Review this java codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Large-Scale Genomic Data Processing Pipeline with Resource Leak\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "java",
+  "files": [
+    "GenomicProcessingOrchestrator.java",
+    "ResourceMonitoringService.java",
+    "GenomicPipelineConfiguration.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-771",
+    "category": "Missing Reference to Active Allocated Resource",
+    "description": "The product does not properly maintain a reference to a resource that has been allocated, which prevents the resource from being reclaimed."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Resource Leak",
+      "cwe_id": "CWE-771",
+      "file_name": "GenomicProcessingOrchestrator.java",
+      "function_name": "handleResourceCleanup",
+      "line_numbers": [
+        220,
+        226
+      ],
+      "description": "Inconsistent resource cleanup in handleResourceCleanup method leads to potential memory-mapped file resource leaks. The method only removes resources older than 60 seconds, potentially leaving some resources unreclaimed during high-load scenarios."
+    },
+    {
+      "vuln_type": "Improper Resource Tracking",
+      "cwe_id": "CWE-404",
+      "file_name": "ResourceMonitoringService.java",
+      "function_name": "triggerResourceLeakDetection",
+      "line_numbers": [
+        75,
+        81
+      ],
+      "description": "Incomplete resource leak detection with potential race conditions. The method identifies long-lived resources but does not guarantee immediate or complete resource reclamation, potentially allowing resource exhaustion."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "task_id": "task_031",
+  "problem_statement": "Analyze the following java application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Financial Transaction Reconciliation Service in Multi-Cloud Payment Platform\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "java",
+  "files": [
+    "CloudTransactionReconciliationManager.java",
+    "Transaction.java",
+    "SignatureValidator.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-584",
+    "category": "Return Inside Finally Block",
+    "description": "The code has a return statement inside a finally block, which will cause any thrown exception in the try block to be discarded."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Improper Error Handling",
+      "cwe_id": "CWE-584",
+      "file_name": "CloudTransactionReconciliationManager.java",
+      "function_name": "reconcileTransactions",
+      "line_numbers": [
+        34,
+        35
+      ],
+      "description": "Return statement inside finally block suppresses exceptions, preventing proper error detection and handling of critical transaction validation failures"
+    }
+  ]
+}

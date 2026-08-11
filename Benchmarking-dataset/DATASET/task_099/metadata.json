@@ -1,0 +1,41 @@
+{
+  "task_id": "task_099",
+  "problem_statement": "Examine this python codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Large-Scale Multi-Tenant Clinical Research Data Platform\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "research_query_executor.py",
+    "database_connection_pool.py",
+    "clinical_research_platform.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1060",
+    "category": "Excessive Number of Inefficient Server-Side Data Accesses",
+    "description": "The product performs too many data queries without using efficient data processing functionality such as stored procedures."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Excessive Database Queries",
+      "cwe_id": "CWE-1060",
+      "file_name": "research_query_executor.py",
+      "function_name": "execute_complex_query",
+      "line_numbers": [
+        23,
+        35
+      ],
+      "description": "The method generates multiple independent database queries for different query dimensions instead of using a single optimized database call, causing unnecessary computational overhead and potential performance bottlenecks."
+    },
+    {
+      "vuln_type": "Potential SQL Injection",
+      "cwe_id": "CWE-89",
+      "file_name": "research_query_executor.py",
+      "function_name": "_execute_demographic_query",
+      "line_numbers": [
+        49,
+        54
+      ],
+      "description": "Direct string interpolation in SQL query construction without proper parameterization, potentially allowing SQL injection if input is not strictly validated."
+    }
+  ]
+}

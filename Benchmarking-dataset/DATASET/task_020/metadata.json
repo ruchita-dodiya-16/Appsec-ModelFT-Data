@@ -1,0 +1,30 @@
+{
+  "task_id": "task_020",
+  "problem_statement": "Examine this go codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Multi-Tenant Cloud Service Privilege Escalation in Financial Trading Platform\n\nThis is a go application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "go",
+  "files": [
+    "strategy_deployment_service.go",
+    "trading_strategy_manager.go",
+    "platform_initializer.go"
+  ],
+  "primary_cwe": {
+    "id": "CWE-368",
+    "category": "Context Switching Race Condition",
+    "description": "A product performs a series of non-atomic actions to switch between contexts that cross privilege or other security boundaries, but a race condition allows an attacker to modify or misrepresent the product's behavior during the switch."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Context Switching Race Condition",
+      "cwe_id": "CWE-368",
+      "file_name": "strategy_deployment_service.go",
+      "line_numbers": [
+        78,
+        83
+      ],
+      "function_name": "DeployStrategy",
+      "description": "The context switching between user roles during strategy deployment is not atomic. There's a tiny temporal window between checking permissions and elevating privileges where an attacker could potentially exploit the race condition to gain unauthorized access. The non-atomic sequence of operations allows momentary privilege escalation by manipulating the authentication state."
+    }
+  ]
+}

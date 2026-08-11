@@ -1,0 +1,52 @@
+{
+  "task_id": "task_052",
+  "problem_statement": "Analyze the following typescript application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Multi-Tenant Healthcare Federation Platform with Distributed Identity Management\n\nThis is a typescript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "typescript",
+  "files": [
+    "ldap_authentication_service.ts",
+    "identity_types.ts",
+    "logging_middleware.ts"
+  ],
+  "primary_cwe": {
+    "id": "CWE-90",
+    "category": "Improper Neutralization of Special Elements used in an LDAP Query ('LDAP Injection')",
+    "description": "The product constructs all or part of an LDAP query using externally-influenced input from an upstream component, but it does not neutralize or incorrectly neutralizes special elements that could modify the intended LDAP query when it is sent to a downstream component."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "LDAP Injection",
+      "cwe_id": "CWE-90",
+      "file_name": "ldap_authentication_service.ts",
+      "function_name": "constructLDAPQuery",
+      "line_numbers": [
+        37,
+        39
+      ],
+      "description": "Direct string interpolation of username into LDAP query without proper sanitization, allowing potential query manipulation"
+    },
+    {
+      "vuln_type": "Information Disclosure",
+      "cwe_id": "CWE-209",
+      "file_name": "ldap_authentication_service.ts",
+      "function_name": "authenticateUser",
+      "line_numbers": [
+        65,
+        67
+      ],
+      "description": "Detailed error messages expose potentially sensitive information about authentication failures"
+    },
+    {
+      "vuln_type": "Error Information Leakage",
+      "cwe_id": "CWE-209",
+      "file_name": "ldap_authentication_service.ts",
+      "function_name": "authenticateUser",
+      "line_numbers": [
+        89,
+        91
+      ],
+      "description": "Exception stack traces and error messages potentially reveal internal system details during authentication"
+    }
+  ]
+}

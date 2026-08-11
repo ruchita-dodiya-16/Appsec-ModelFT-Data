@@ -1,0 +1,29 @@
+{
+  "task_id": "task_062",
+  "problem_statement": "Analyze the following typescript application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Distributed IoT Medical Device Management Platform\n\nThis is a typescript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "typescript",
+  "files": [
+    "device_credential_generator.ts",
+    "device_registration_service.ts"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1391",
+    "category": "Use of Weak Credentials",
+    "description": "The product uses weak credentials (such as a default key or hard-coded password) that can be calculated, derived, reused, or guessed by an attacker."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Weak Credential Generation",
+      "cwe_id": "CWE-1391",
+      "file_name": "device_credential_generator.ts",
+      "function_name": "generateDeviceToken",
+      "line_numbers": [
+        26,
+        37
+      ],
+      "description": "The device token generation uses predictable inputs and limited entropy, making it possible for an attacker to guess or predict valid device authentication tokens. The method combines deterministic metadata components and uses a weak hashing approach with truncated output, significantly reducing the cryptographic strength of the generated tokens."
+    }
+  ]
+}

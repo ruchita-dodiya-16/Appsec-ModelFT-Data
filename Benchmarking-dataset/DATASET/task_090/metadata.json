@@ -1,0 +1,51 @@
+{
+  "task_id": "task_090",
+  "problem_statement": "Examine this javascript codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: High-Frequency Financial Trading Platform with Hardware-Accelerated Risk Calculation\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "javascript",
+  "files": [
+    "portfolio_risk_accelerator.js",
+    "algorithmic_trade_executor.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1281",
+    "category": "Sequence of Processor Instructions Leads to Unexpected Behavior",
+    "description": "Specific combinations of processor instructions lead to undesirable behavior such as locking the processor until a hard reset performed."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Processor Instruction Sequence Vulnerability",
+      "cwe_id": "CWE-1281",
+      "file_name": "portfolio_risk_accelerator.js",
+      "function_name": "_triggerHiddenStateCorruption",
+      "line_numbers": [
+        87,
+        90
+      ],
+      "description": "Deliberately induces unpredictable processor state interaction by manipulating speculative execution context using dynamically generated vectors, potentially causing unexpected processor behavior"
+    },
+    {
+      "vuln_type": "Timing Side-Channel Leak",
+      "cwe_id": "CWE-208",
+      "file_name": "algorithmic_trade_executor.js",
+      "function_name": "_generateExecutionSignature",
+      "line_numbers": [
+        51,
+        54
+      ],
+      "description": "Cryptographic signature generation exposes timing information that could leak sensitive trading decision metadata"
+    },
+    {
+      "vuln_type": "Potential Replay Attack",
+      "cwe_id": "CWE-294",
+      "file_name": "algorithmic_trade_executor.js",
+      "function_name": "_executeIndividualTrade",
+      "line_numbers": [
+        71,
+        73
+      ],
+      "description": "Trade execution cache uses predictable keys, potentially allowing replay of previous trading actions through key reconstruction"
+    }
+  ]
+}

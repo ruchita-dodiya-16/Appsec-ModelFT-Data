@@ -1,0 +1,53 @@
+{
+  "task_id": "task_026",
+  "problem_statement": "Examine this python codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: High-Performance Signal Processing in Autonomous Drone Navigation System\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "sensor_signal_processor.py",
+    "drone_navigation_controller.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1335",
+    "category": "Incorrect Bitwise Shift of Integer",
+    "description": "An integer value is specified to be shifted by a negative amount or an amount greater than or equal to the number of bits contained in the value causing an unexpected or indeterminate result."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Integer Bitwise Shift Vulnerability",
+      "cwe_id": "CWE-1335",
+      "file_name": "sensor_signal_processor.py",
+      "function_name": "compress_sensor_data",
+      "line_numbers": [
+        24,
+        25,
+        27
+      ],
+      "description": "Unsafe dynamic bit shifting without proper bounds checking. The shift_value is derived directly from sensor reading modulo max_shift_range, which can lead to undefined behavior if shift_value is negative or exceeds integer bit width."
+    },
+    {
+      "vuln_type": "Integer Overflow",
+      "cwe_id": "CWE-190",
+      "file_name": "sensor_signal_processor.py",
+      "function_name": "calculate_navigation_vector",
+      "line_numbers": [
+        41,
+        44,
+        46
+      ],
+      "description": "Potential integer overflow during vector calculations. Bitwise operations on total_magnitude could result in unexpected truncation or overflow, leading to incorrect navigation computations."
+    },
+    {
+      "vuln_type": "Race Condition",
+      "cwe_id": "CWE-362",
+      "file_name": "sensor_signal_processor.py",
+      "function_name": "parallel_sensor_processing",
+      "line_numbers": [
+        66,
+        68
+      ],
+      "description": "Potential race condition in parallel processing of sensor streams. Concurrent modification of shared state (_last_processed_vectors) without proper synchronization mechanisms could lead to data inconsistency."
+    }
+  ]
+}

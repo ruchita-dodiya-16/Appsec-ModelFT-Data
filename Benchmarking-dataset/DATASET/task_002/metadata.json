@@ -1,0 +1,41 @@
+{
+  "task_id": "task_002",
+  "problem_statement": "Review this java codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Distributed Medical Research Collaboration Platform\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "java",
+  "files": [
+    "ResearcherAuthenticationService.java",
+    "MedicalDataCollaborationManager.java",
+    "GlobalResearchOrchestrator.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-309",
+    "category": "Use of Password System for Primary Authentication",
+    "description": "The use of password systems as the primary means of authentication may be subject to several flaws or shortcomings, each reducing the effectiveness of the mechanism."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Weak Authentication",
+      "cwe_id": "CWE-309",
+      "file_name": "ResearcherAuthenticationService.java",
+      "line_numbers": [
+        42,
+        45
+      ],
+      "function_name": "generateWeakHash",
+      "description": "Uses MD5 for password hashing, which is cryptographically broken and vulnerable to rainbow table attacks. Provides no salt, making stored passwords easily crackable."
+    },
+    {
+      "vuln_type": "Insecure Session Management",
+      "cwe_id": "CWE-384",
+      "file_name": "GlobalResearchOrchestrator.java",
+      "line_numbers": [
+        74,
+        79
+      ],
+      "function_name": "performAdditionalSessionIntegrityChecks",
+      "description": "Implements pseudo-random session validation with non-deterministic behavior, allowing potential session hijacking through probabilistic bypass of security checks."
+    }
+  ]
+}

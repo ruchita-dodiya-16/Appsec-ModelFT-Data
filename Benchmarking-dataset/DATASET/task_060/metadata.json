@@ -1,0 +1,41 @@
+{
+  "task_id": "task_060",
+  "problem_statement": "Review this php codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Multi-Tenant Healthcare Compliance Management Platform\n\nThis is a php application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "php",
+  "files": [
+    "PermissionResolver.php",
+    "ComplianceApiGateway.php",
+    "SystemConfigManager.php"
+  ],
+  "primary_cwe": {
+    "id": "CWE-446",
+    "category": "UI Discrepancy for Security Feature",
+    "description": "The user interface does not correctly enable or configure a security feature, but the interface provides feedback that causes the user to believe that the feature is in a secure state."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "UI Discrepancy for Security Feature",
+      "cwe_id": "CWE-446",
+      "file_name": "PermissionResolver.php",
+      "function_name": "generateSecurityStatus",
+      "line_numbers": [
+        84,
+        86
+      ],
+      "description": "The security status generation method creates a false sense of security by providing a 'SECURE' status and a high confidence metric that does not accurately reflect the underlying permission complexity and potential bypass mechanisms."
+    },
+    {
+      "vuln_type": "Improper Access Control",
+      "cwe_id": "CWE-284",
+      "file_name": "SystemConfigManager.php",
+      "function_name": "checkConfigUpdatePermissions",
+      "line_numbers": [
+        52,
+        55
+      ],
+      "description": "The configuration update permission check uses wildcard and partial matching, which can lead to unintended access to sensitive configuration settings across different user roles."
+    }
+  ]
+}

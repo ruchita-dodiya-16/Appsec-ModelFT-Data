@@ -1,0 +1,40 @@
+{
+  "task_id": "task_016",
+  "problem_statement": "Analyze the following java application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: AI-Powered Financial Risk Assessment Platform with Type Confusion Vulnerability\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "java",
+  "files": [
+    "RiskNormalizationEngine.java",
+    "FinancialRiskAssessmentManager.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-351",
+    "category": "Insufficient Type Distinction",
+    "description": "The product does not properly distinguish between different types of elements in a way that leads to insecure behavior."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Type Confusion",
+      "cwe_id": "CWE-351",
+      "file_name": "RiskNormalizationEngine.java",
+      "function_name": "processDataRecursively",
+      "line_numbers": [
+        50,
+        55
+      ],
+      "description": "Unsafe type conversion mechanism allows dynamic type coercion without strict type checking, enabling potential manipulation of financial risk data through unexpected type transformations."
+    },
+    {
+      "vuln_type": "Information Exposure",
+      "cwe_id": "CWE-209",
+      "file_name": "FinancialRiskAssessmentManager.java",
+      "function_name": "performRiskAssessment",
+      "line_numbers": [
+        44,
+        46
+      ],
+      "description": "Error handling reveals sensitive information about internal system processing, potentially leaking implementation details that could aid in system exploitation."
+    }
+  ]
+}

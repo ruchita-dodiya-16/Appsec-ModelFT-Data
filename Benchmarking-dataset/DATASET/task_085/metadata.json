@@ -1,0 +1,53 @@
+{
+  "task_id": "task_085",
+  "problem_statement": "Perform a comprehensive security audit of this php application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Industrial IoT Network Controller with Insecure Configuration Register Initialization\n\nThis is a php application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "php",
+  "files": [
+    "NetworkConfigurationManager.php",
+    "NetworkControlInterface.php"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1271",
+    "category": "Uninitialized Value on Reset for Registers Holding Security Settings",
+    "description": "Security-critical logic is not set to a known value on reset."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Uninitialized Security Registers",
+      "cwe_id": "CWE-1271",
+      "file_name": "NetworkConfigurationManager.php",
+      "function_name": "initializeHardwareRegisters",
+      "line_numbers": [
+        9,
+        11
+      ],
+      "description": "Critical security registers are not explicitly initialized to secure defaults, allowing potential retention of previous insecure configurations during system reset"
+    },
+    {
+      "vuln_type": "Weak Configuration Validation",
+      "cwe_id": "CWE-20",
+      "file_name": "NetworkConfigurationManager.php",
+      "function_name": "validateNetworkConfiguration",
+      "line_numbers": [
+        31,
+        32,
+        35
+      ],
+      "description": "Insufficient input validation allows potentially unsafe network configurations to be processed with minimal checking"
+    },
+    {
+      "vuln_type": "Unsafe Dynamic Method Invocation",
+      "cwe_id": "CWE-470",
+      "file_name": "NetworkConfigurationManager.php",
+      "function_name": "applyNetworkSegmentConfiguration",
+      "line_numbers": [
+        41,
+        45,
+        47
+      ],
+      "description": "Dynamic method resolution based on untrusted input allows potential remote code execution or unauthorized configuration changes"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": "task_029",
+  "problem_statement": "Examine this python codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Autonomous Vehicle Fleet Management Platform with Code-Generated AI Control Systems\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "ml_control_generator.py",
+    "vehicle_deployment_manager.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1101",
+    "category": "Reliance on Runtime Component in Generated Code",
+    "description": "The product uses automatically-generated code that cannot be executed without a specific runtime support component."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Runtime Component Dependency",
+      "cwe_id": "CWE-1101",
+      "file_name": "ml_control_generator.py",
+      "line_numbers": [
+        70,
+        77
+      ],
+      "function_name": "generate_vehicle_control_code",
+      "description": "The code generation process embeds a cryptographic runtime signature that makes the generated control code strictly dependent on the specific runtime environment. Any variation in the runtime configuration will prevent code execution, creating a potential operational failure point."
+    }
+  ]
+}

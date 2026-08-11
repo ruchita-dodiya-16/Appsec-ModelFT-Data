@@ -1,0 +1,41 @@
+{
+  "task_id": "task_078",
+  "problem_statement": "Perform a comprehensive security audit of this javascript application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Clinical Research Data Aggregation Platform\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "javascript",
+  "files": [
+    "research_data_aggregator.js",
+    "signature_validator.js",
+    "hospital_research_export_service.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-349",
+    "category": "Acceptance of Extraneous Untrusted Data With Trusted Data",
+    "description": "The product, when processing trusted data, accepts any untrusted data that is also included with the trusted data, treating the untrusted data as if it were trusted."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Untrusted Data Acceptance",
+      "cwe_id": "CWE-349",
+      "file_name": "signature_validator.js",
+      "function_name": "validateSignature",
+      "line_numbers": [
+        27,
+        31
+      ],
+      "description": "The system trusts ALL package data if ANY signature is valid, allowing potential injection of malicious data alongside legitimate signed content"
+    },
+    {
+      "vuln_type": "Dynamic Query Injection",
+      "cwe_id": "CWE-89",
+      "file_name": "hospital_research_export_service.js",
+      "function_name": "prepareDynamicQuery",
+      "line_numbers": [
+        80,
+        84
+      ],
+      "description": "Direct string concatenation of user-controlled medical condition parameters creates potential for SQL injection or command injection attacks"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "task_id": "task_079",
+  "problem_statement": "Examine this python codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Multi-Team Financial Risk Modeling Platform with Inconsistent Code Conventions\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "python",
+  "files": [
+    "risk_calculation_engine.py",
+    "market_data_aggregator.py",
+    "risk_platform_launcher.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1078",
+    "category": "Inappropriate Source Code Style or Formatting",
+    "description": "The source code does not follow desired style or formatting for indentation, white space, comments, etc."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Inappropriate Source Code Style",
+      "cwe_id": "CWE-1078",
+      "file_name": "risk_calculation_engine.py",
+      "line_numbers": [
+        54,
+        58
+      ],
+      "function_name": "_secret_debug_method",
+      "description": "Hardcoded debug access method with predictable secret key, allowing potential unauthorized information disclosure through inconsistent coding practices"
+    },
+    {
+      "vuln_type": "Insecure Debug Method",
+      "cwe_id": "CWE-489",
+      "file_name": "risk_platform_launcher.py",
+      "line_numbers": [
+        16,
+        18
+      ],
+      "function_name": "run_risk_assessment",
+      "description": "Debug mode allows bypassing security checks by invoking hidden debug method with hardcoded secret key"
+    }
+  ]
+}

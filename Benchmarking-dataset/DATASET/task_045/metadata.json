@@ -1,0 +1,17 @@
+{
+  "task_id": "task_045",
+  "problem_statement": "Analyze the following javascript application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Distributed Financial Trading Platform with Concurrent Order Execution\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "javascript",
+  "files": [
+    "derivative-lock-manager.js",
+    "trading-orchestrator.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-764",
+    "category": "Multiple Locks of a Critical Resource",
+    "description": "The product locks a critical resource more times than intended, leading to an unexpected state in the system."
+  },
+  "number_of_vulnerabilities": 0,
+  "vulnerabilities": []
+}

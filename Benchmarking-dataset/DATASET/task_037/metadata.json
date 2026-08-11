@@ -1,0 +1,51 @@
+{
+  "task_id": "task_037",
+  "problem_statement": "Review this javascript codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Distributed Industrial Control System Password Management Interface\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "javascript",
+  "files": [
+    "credential_configuration_service.js",
+    "system_configuration_manager.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-549",
+    "category": "Missing Password Field Masking",
+    "description": "The product does not mask passwords during entry, increasing the potential for attackers to observe and capture passwords."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Unsafe Logging of Sensitive Information",
+      "cwe_id": "CWE-532",
+      "file_name": "credential_configuration_service.js",
+      "line_numbers": [
+        10,
+        11
+      ],
+      "function_name": "configureNodeCredentials",
+      "description": "Direct logging of node credentials without proper sanitization, potentially exposing sensitive authentication details"
+    },
+    {
+      "vuln_type": "Information Disclosure in Error Handling",
+      "cwe_id": "CWE-209",
+      "file_name": "credential_configuration_service.js",
+      "line_numbers": [
+        24,
+        25
+      ],
+      "function_name": "_preprocessCredentials",
+      "description": "Error messages might leak implementation details or system configuration information"
+    },
+    {
+      "vuln_type": "Missing Password Field Masking",
+      "cwe_id": "CWE-549",
+      "file_name": "credential_configuration_service.js",
+      "line_numbers": [
+        36,
+        38
+      ],
+      "function_name": "_preprocessCredentials",
+      "description": "Passwords are processed and stored in plaintext, removing standard masking protections and exposing credentials"
+    }
+  ]
+}

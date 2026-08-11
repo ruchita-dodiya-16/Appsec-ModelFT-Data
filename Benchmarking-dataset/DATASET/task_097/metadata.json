@@ -1,0 +1,30 @@
+{
+  "task_id": "task_097",
+  "problem_statement": "Analyze the following typescript application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Healthcare Patient Data Synchronization Platform\n\nThis is a typescript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "typescript",
+  "files": [
+    "CryptographicKeyManager.ts",
+    "SystemLogger.ts",
+    "PatientDataSynchronizer.ts"
+  ],
+  "primary_cwe": {
+    "id": "CWE-324",
+    "category": "Use of a Key Past its Expiration Date",
+    "description": "The product uses a cryptographic key or password past its expiration date, which diminishes its safety significantly by increasing the timing window for cracking attacks against that key."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Cryptographic Key Expiration Bypass",
+      "cwe_id": "CWE-324",
+      "file_name": "CryptographicKeyManager.ts",
+      "function_name": "getValidKey",
+      "line_numbers": [
+        31,
+        40
+      ],
+      "description": "The getValidKey method implicitly extends key lifecycle by allowing keys past their expiration date to be used with a grace period, potentially exposing the system to extended cryptographic risks. The shouldExtendKeyLifecycle method permits key reuse beyond the intended expiration window."
+    }
+  ]
+}

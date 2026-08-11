@@ -1,0 +1,54 @@
+{
+  "task_id": "task_080",
+  "problem_statement": "Examine this java codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Multi-Tenant Enterprise Healthcare Data Management Platform\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "java",
+  "files": [
+    "AbstractMedicalRecordBase.java",
+    "SpecializedMedicalRecordProcessor.java",
+    "RegionalHealthcareRecordManager.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1074",
+    "category": "Class with Excessively Deep Inheritance",
+    "description": "A class has an inheritance level that is too high, i.e., it has a large number of parent classes."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Deep Inheritance Complexity",
+      "cwe_id": "CWE-1074",
+      "file_name": "AbstractMedicalRecordBase.java",
+      "line_numbers": [
+        1,
+        15,
+        30,
+        50
+      ],
+      "function_name": "initializeComplexMetadata",
+      "description": "Excessively deep inheritance hierarchy with complex, nested initialization leading to potential maintainability and security analysis challenges"
+    },
+    {
+      "vuln_type": "Weak Token Generation",
+      "cwe_id": "CWE-330",
+      "file_name": "SpecializedMedicalRecordProcessor.java",
+      "line_numbers": [
+        25,
+        27
+      ],
+      "function_name": "generateInternalAccessToken",
+      "description": "Predictable token generation using SecureRandom with potential entropy weaknesses"
+    },
+    {
+      "vuln_type": "Predictable Access Token Generation",
+      "cwe_id": "CWE-338",
+      "file_name": "RegionalHealthcareRecordManager.java",
+      "line_numbers": [
+        20,
+        23
+      ],
+      "function_name": "initializeRegionalTokens",
+      "description": "Weak regional access token generation with predictable entropy and insufficient randomness"
+    }
+  ]
+}

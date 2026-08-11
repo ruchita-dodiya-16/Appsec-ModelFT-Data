@@ -1,0 +1,41 @@
+{
+  "task_id": "task_073",
+  "problem_statement": "Examine this javascript codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Multi-Tenant Medical Device Data Management Platform\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "javascript",
+  "files": [
+    "enterprise_authentication_manager.js",
+    "medical_device_registry.js",
+    "healthcare_platform_config.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-420",
+    "category": "Unprotected Alternate Channel",
+    "description": "The product protects a primary channel, but it does not use the same level of protection for an alternate channel."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Unprotected Alternate Channel",
+      "cwe_id": "CWE-420",
+      "file_name": "medical_device_registry.js",
+      "line_numbers": [
+        25,
+        33
+      ],
+      "function_name": "registerNewDevice",
+      "description": "Legacy token-based authentication method in device registration allows bypassing primary authentication mechanisms with a static, predictable token"
+    },
+    {
+      "vuln_type": "Remote Code Execution",
+      "cwe_id": "CWE-78",
+      "file_name": "medical_device_registry.js",
+      "line_numbers": [
+        57,
+        67
+      ],
+      "function_name": "executeFirmwareUpdate",
+      "description": "Unsafe dynamic script execution using child_process.exec without proper input sanitization, potentially allowing arbitrary command injection"
+    }
+  ]
+}

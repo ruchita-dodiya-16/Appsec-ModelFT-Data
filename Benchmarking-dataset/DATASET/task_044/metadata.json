@@ -1,0 +1,30 @@
+{
+  "task_id": "task_044",
+  "problem_statement": "Review this java codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Multi-Tenant Insurance Claims Processing Platform\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "java",
+  "files": [
+    "ClaimProcessingEngine.java",
+    "RiskAssessmentService.java",
+    "InsuranceClaim.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1124",
+    "category": "Excessively Deep Nesting",
+    "description": "The code contains a callable or other code grouping in which the nesting / branching is too deep."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Excessively Deep Nesting",
+      "cwe_id": "CWE-1124",
+      "file_name": "ClaimProcessingEngine.java",
+      "line_numbers": [
+        42,
+        47
+      ],
+      "function_name": "recursiveClaimValidation",
+      "description": "The recursive claim validation method allows excessive recursion depth without strict enforcement, potentially leading to stack overflow and performance issues. The method checks depth but continues to allow nested calls beyond safe limits."
+    }
+  ]
+}

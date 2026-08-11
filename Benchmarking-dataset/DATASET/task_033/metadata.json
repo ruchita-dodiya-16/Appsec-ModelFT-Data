@@ -1,0 +1,52 @@
+{
+  "task_id": "task_033",
+  "problem_statement": "Perform a comprehensive security audit of this python application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Smart Grid Energy Management Platform with IoT Device Firmware Updates\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "python",
+  "files": [
+    "firmware_signature_validator.py",
+    "grid_device_manager.py",
+    "firmware_update_client.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1291",
+    "category": "Public Key Re-Use for Signing both Debug and Production Code",
+    "description": "The same public key is used for signing both debug and production code."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Shared Key Reuse",
+      "cwe_id": "CWE-1291",
+      "file_name": "firmware_signature_validator.py",
+      "line_numbers": [
+        20,
+        22
+      ],
+      "function_name": "_load_shared_signing_key",
+      "description": "The same cryptographic key is used for both debug and production environments, allowing potential firmware signature bypass"
+    },
+    {
+      "vuln_type": "Hardcoded Key Path",
+      "cwe_id": "CWE-321",
+      "file_name": "firmware_signature_validator.py",
+      "line_numbers": [
+        33,
+        35
+      ],
+      "function_name": "_load_shared_signing_key",
+      "description": "Predictable key loading path with hardcoded location, potentially exposing cryptographic keys"
+    },
+    {
+      "vuln_type": "Information Disclosure via Debug Logging",
+      "cwe_id": "CWE-532",
+      "file_name": "firmware_signature_validator.py",
+      "line_numbers": [
+        51,
+        52
+      ],
+      "function_name": "_parse_key_from_raw_data",
+      "description": "Debug logging potentially exposes sensitive key parsing information, revealing internal system details"
+    }
+  ]
+}

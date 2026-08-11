@@ -1,0 +1,30 @@
+{
+  "task_id": "task_087",
+  "problem_statement": "Analyze the following javascript application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Automotive Electronic Control Unit (ECU) Firmware with Cryptographic Key Management\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "javascript",
+  "files": [
+    "battery_authentication_service.js",
+    "debug_interface.js",
+    "ecu_firmware_config.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1243",
+    "category": "Sensitive Non-Volatile Information Not Protected During Debug",
+    "description": "Access to security-sensitive information stored in fuses is not limited during debug."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Sensitive Information Exposure During Debug",
+      "cwe_id": "CWE-1243",
+      "file_name": "debug_interface.js",
+      "function_name": "readMemoryRegion",
+      "line_numbers": [
+        14,
+        20
+      ],
+      "description": "The debug interface allows unrestricted read access to memory regions containing sensitive cryptographic material. The readMemoryRegion method lacks proper access controls and can expose root cryptographic keys during debug mode."
+    }
+  ]
+}

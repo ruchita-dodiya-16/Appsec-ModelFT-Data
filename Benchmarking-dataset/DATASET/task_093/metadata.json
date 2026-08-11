@@ -1,0 +1,17 @@
+{
+  "task_id": "task_093",
+  "problem_statement": "Examine this javascript codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Smart City IoT Traffic Management and Sensor Network Propagation Vulnerability\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "javascript",
+  "files": [
+    "mesh_network_coordinator.js",
+    "traffic_sensor_node.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-509",
+    "category": "Replicating Malicious Code (Virus or Worm)",
+    "description": "Replicating malicious code, including viruses and worms, will attempt to attack other systems once it has successfully compromised the target system or the product."
+  },
+  "number_of_vulnerabilities": 0,
+  "vulnerabilities": []
+}

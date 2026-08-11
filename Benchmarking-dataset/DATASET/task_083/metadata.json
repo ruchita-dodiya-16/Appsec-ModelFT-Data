@@ -1,0 +1,51 @@
+{
+  "task_id": "task_083",
+  "problem_statement": "Review this java codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Genomic Research Privacy Leakage through Query Inference\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "java",
+  "files": [
+    "GenomicQueryProcessor.java",
+    "ResearcherAccessManager.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-202",
+    "category": "Exposure of Sensitive Information Through Data Queries",
+    "description": "When trying to keep information confidential, an attacker can often infer some of the information by using statistics."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Statistical Inference Attack",
+      "cwe_id": "CWE-202",
+      "file_name": "GenomicQueryProcessor.java",
+      "function_name": "cacheQueryStatistics",
+      "line_numbers": [
+        138,
+        142
+      ],
+      "description": "Query caching mechanism allows potential statistical inference by tracking query result sizes and patterns, enabling probabilistic reconstruction of sensitive genetic information"
+    },
+    {
+      "vuln_type": "Weak Credential Storage",
+      "cwe_id": "CWE-256",
+      "file_name": "ResearcherAccessManager.java",
+      "function_name": "initializeTestCredentials",
+      "line_numbers": [
+        26,
+        31
+      ],
+      "description": "Hardcoded credentials with weak password hashing (SHA-256) and predictable storage mechanism"
+    },
+    {
+      "vuln_type": "Sensitive Information Logging",
+      "cwe_id": "CWE-532",
+      "file_name": "ResearcherAccessManager.java",
+      "function_name": "logSuccessfulLogin",
+      "line_numbers": [
+        74,
+        78
+      ],
+      "description": "Detailed logging of authentication events includes sensitive user metadata, potentially exposing user roles and login patterns"
+    }
+  ]
+}

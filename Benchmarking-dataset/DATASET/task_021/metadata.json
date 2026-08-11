@@ -1,0 +1,18 @@
+{
+  "task_id": "task_021",
+  "problem_statement": "Perform a comprehensive security audit of this python application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: High-Frequency Financial Trading Platform Real-Time Risk Engine\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "market_data_stream_processor.py",
+    "risk_assessment_engine.py",
+    "compliance_monitoring_service.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1235",
+    "category": "Incorrect Use of Autoboxing and Unboxing for Performance Critical Operations",
+    "description": "The code uses boxed primitives, which may introduce inefficiencies into performance-critical operations."
+  },
+  "number_of_vulnerabilities": 0,
+  "vulnerabilities": []
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "task_071",
+  "problem_statement": "Perform a comprehensive security audit of this python application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Medical Research Collaboration Platform with Genomic Data Leakage\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "python",
+  "files": [
+    "genomic_metadata_processor.py",
+    "research_dataset_manager.py",
+    "genomic_research_platform.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1230",
+    "category": "Exposure of Sensitive Information Through Metadata",
+    "description": "The product prevents direct access to a resource containing sensitive information, but it does not sufficiently limit access to metadata that is derived from the original, sensitive information."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Sensitive Information Exposure via Metadata",
+      "cwe_id": "CWE-1230",
+      "file_name": "genomic_metadata_processor.py",
+      "line_numbers": [
+        88,
+        92
+      ],
+      "function_name": "_metadata_cache",
+      "description": "Full raw metadata is stored in an internal cache with minimal obfuscation, allowing potential reconstruction of sensitive genetic information through metadata analysis"
+    },
+    {
+      "vuln_type": "Information Leakage through Token Generation",
+      "cwe_id": "CWE-200",
+      "file_name": "research_dataset_manager.py",
+      "line_numbers": [
+        53,
+        57
+      ],
+      "function_name": "create_research_dataset",
+      "description": "Collaboration token generation exposes metadata hash, potentially enabling indirect identification of genetic profiles"
+    },
+    {
+      "vuln_type": "Weak Role-Based Access Control",
+      "cwe_id": "CWE-284",
+      "file_name": "genomic_research_platform.py",
+      "line_numbers": [
+        93,
+        97
+      ],
+      "function_name": "access_dataset_metadata",
+      "description": "Metadata retrieval with minimal role verification allows potential unauthorized access to sensitive genetic information across different user roles"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "task_id": "task_084",
+  "problem_statement": "Review this java codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Multi-Tenant Scientific Computing Platform with Containerized Research Environment Provisioning\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "java",
+  "files": [
+    "ContainerProvisioningService.java",
+    "InputSanitizer.java",
+    "ContainerRequest.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-78",
+    "category": "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')",
+    "description": "The product constructs all or part of an OS command using externally-influenced input from an upstream component, but it does not neutralize or incorrectly neutralizes special elements that could modify the intended OS command when it is sent to a downstream component."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "OS Command Injection",
+      "cwe_id": "CWE-78",
+      "file_name": "ContainerProvisioningService.java",
+      "function_name": "prepareContainerCommand",
+      "line_numbers": [
+        35,
+        39
+      ],
+      "description": "Direct string interpolation of user-controlled container image and initialization script into shell command without proper sanitization. Attacker can inject arbitrary shell commands by manipulating input parameters."
+    },
+    {
+      "vuln_type": "Weak Input Sanitization",
+      "cwe_id": "CWE-20",
+      "file_name": "InputSanitizer.java",
+      "function_name": "sanitizeContainerImage",
+      "line_numbers": [
+        25,
+        32
+      ],
+      "description": "Weak regex-based input sanitization that allows bypassing of input validation. Replacement of dangerous characters can be exploited to craft malicious inputs that slip through validation checks."
+    }
+  ]
+}

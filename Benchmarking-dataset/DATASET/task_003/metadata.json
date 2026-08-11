@@ -1,0 +1,30 @@
+{
+  "task_id": "task_003",
+  "problem_statement": "Perform a comprehensive security audit of this python application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Multi-Tenant Healthcare Research Platform with Dynamic Role Synchronization\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "python",
+  "files": [
+    "identity_federation_mapper.py",
+    "research_platform_user_service.py",
+    "platform_management_service.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-842",
+    "category": "Placement of User into Incorrect Group",
+    "description": "The product or the administrator places a user into an incorrect group."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Incorrect Group Placement",
+      "cwe_id": "CWE-842",
+      "file_name": "identity_federation_mapper.py",
+      "function_name": "translate_external_groups",
+      "line_numbers": [
+        41,
+        47
+      ],
+      "description": "The group mapping logic uses overly broad regex matching and generates fallback groups that could place researchers into incorrect research groups. The _generate_fallback_group method creates groups deterministically but without proper validation, risking inappropriate group assignments."
+    }
+  ]
+}

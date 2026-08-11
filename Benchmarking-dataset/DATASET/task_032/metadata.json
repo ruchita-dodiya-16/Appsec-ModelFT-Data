@@ -1,0 +1,30 @@
+{
+  "task_id": "task_032",
+  "problem_statement": "Analyze the following typescript application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Medical Research Collaboration Platform with Multi-Stage Federated Authentication\n\nThis is a typescript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "typescript",
+  "files": [
+    "ResearchAuthenticationService.ts",
+    "ResearchPlatformLogger.ts",
+    "ResearchAccessController.ts"
+  ],
+  "primary_cwe": {
+    "id": "CWE-307",
+    "category": "Improper Restriction of Excessive Authentication Attempts",
+    "description": "The product does not implement sufficient measures to prevent multiple failed authentication attempts within a short time frame."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Improper Authentication Rate Limiting",
+      "cwe_id": "CWE-307",
+      "file_name": "ResearchAuthenticationService.ts",
+      "function_name": "authenticateResearcher",
+      "line_numbers": [
+        42,
+        47
+      ],
+      "description": "The distributed authentication service lacks centralized rate limiting, allowing attackers to perform distributed brute-force attacks by spreading login attempts across multiple institutional endpoints without a unified tracking mechanism."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "task_041",
+  "problem_statement": "Review this python codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Machine Learning Model Management Platform with Uninitialized Resource Pool\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "resource_configuration_manager.py",
+    "gpu_resource_allocator.py",
+    "ml_platform_client_interface.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-909",
+    "category": "Missing Initialization of Resource",
+    "description": "The product does not initialize a critical resource."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Uninitialized Resource",
+      "cwe_id": "CWE-909",
+      "file_name": "resource_configuration_manager.py",
+      "line_numbers": [
+        47,
+        49
+      ],
+      "function_name": "load_configuration",
+      "description": "Partial configuration initialization allows sensitive data leak and inconsistent state"
+    },
+    {
+      "vuln_type": "Improper Authorization",
+      "cwe_id": "CWE-285",
+      "file_name": "gpu_resource_allocator.py",
+      "line_numbers": [
+        43,
+        45
+      ],
+      "function_name": "allocate_gpu_resource",
+      "description": "Resource allocation without complete tenant validation and access control"
+    },
+    {
+      "vuln_type": "Weak Authentication",
+      "cwe_id": "CWE-602",
+      "file_name": "ml_platform_client_interface.py",
+      "line_numbers": [
+        29,
+        31
+      ],
+      "function_name": "submit_training_job",
+      "description": "Weak tenant identification allows potential authentication bypass through short tenant IDs"
+    }
+  ]
+}

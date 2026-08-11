@@ -1,0 +1,43 @@
+{
+  "task_id": "task_013",
+  "problem_statement": "Review this go codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Medical Research Collaboration Platform with Inadequate Authentication\n\nThis is a go application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "go",
+  "files": [
+    "researcher_authentication_service.go",
+    "researcher_models.go",
+    "security_utilities.go"
+  ],
+  "primary_cwe": {
+    "id": "CWE-521",
+    "category": "Weak Password Requirements",
+    "description": "The product does not require that users should have strong passwords."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Weak Password Requirements",
+      "cwe_id": "CWE-521",
+      "file_name": "researcher_authentication_service.go",
+      "function_name": "CreateAccount",
+      "line_numbers": [
+        26,
+        27,
+        30,
+        36
+      ],
+      "description": "Minimal password complexity checks allow weak passwords. Only requires 6 characters and checks for 2 out of 3 basic character types. Does not enforce strong password policies."
+    },
+    {
+      "vuln_type": "Weak Random Number Generation",
+      "cwe_id": "CWE-338",
+      "file_name": "security_utilities.go",
+      "function_name": "SecureRandomString",
+      "line_numbers": [
+        28,
+        31
+      ],
+      "description": "Uses math/rand with time-based seed, which is predictable and not cryptographically secure. Can be exploited to generate predictable random values."
+    }
+  ]
+}

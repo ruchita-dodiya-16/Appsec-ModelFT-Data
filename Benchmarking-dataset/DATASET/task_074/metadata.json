@@ -1,0 +1,43 @@
+{
+  "task_id": "task_074",
+  "problem_statement": "Perform a comprehensive security audit of this go application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Autonomous Vehicle Safety Controller with Mirrored Memory Vulnerability\n\nThis is a go application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "go",
+  "files": [
+    "vehicle_safety_controller.go",
+    "sensor_input_manager.go"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1312",
+    "category": "Missing Protection for Mirrored Regions in On-Chip Fabric Firewall",
+    "description": "The firewall in an on-chip fabric protects the main addressed region, but it does not protect any mirrored memory or memory-mapped-IO (MMIO) regions."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Memory Access Vulnerability",
+      "cwe_id": "CWE-1312",
+      "file_name": "vehicle_safety_controller.go",
+      "function_name": "unsafeMemoryRead",
+      "line_numbers": [
+        47,
+        48,
+        51
+      ],
+      "description": "Unsafe memory access through unprotected mirrored memory address space, allowing potential unauthorized read access to critical system memory regions"
+    },
+    {
+      "vuln_type": "Integer Overflow",
+      "cwe_id": "CWE-190",
+      "file_name": "sensor_input_manager.go",
+      "function_name": "calculateSensorValue",
+      "line_numbers": [
+        85,
+        86,
+        88,
+        89
+      ],
+      "description": "Potential integer overflow during numerical processing, which could lead to unexpected system behavior or security bypass in sensor data handling"
+    }
+  ]
+}

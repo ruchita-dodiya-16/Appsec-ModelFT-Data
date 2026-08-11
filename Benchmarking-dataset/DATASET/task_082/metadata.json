@@ -1,0 +1,51 @@
+{
+  "task_id": "task_082",
+  "problem_statement": "Analyze the following java application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Multi-Tenant Healthcare Data Aggregation Platform\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "java",
+  "files": [
+    "ResearchDataAccessService.java",
+    "RoleManager.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-684",
+    "category": "Incorrect Provision of Specified Functionality",
+    "description": "The code does not function according to its published specifications, potentially leading to incorrect usage."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Incorrect Provision of Functionality",
+      "cwe_id": "CWE-684",
+      "file_name": "ResearchDataAccessService.java",
+      "function_name": "isAccessLevelValid",
+      "line_numbers": [
+        75,
+        78
+      ],
+      "description": "The access level validation method includes a debug mode bypass that allows unauthorized access by checking security clearance instead of proper role mapping. In production, this could allow elevation of privileges."
+    },
+    {
+      "vuln_type": "Improper Authentication",
+      "cwe_id": "CWE-287",
+      "file_name": "RoleManager.java",
+      "function_name": "resolveTeamProfileIndirectly",
+      "line_numbers": [
+        45,
+        48
+      ],
+      "description": "The indirect team profile resolution method can generate or retrieve profiles using alternative identifiers, potentially bypassing strict authentication controls."
+    },
+    {
+      "vuln_type": "Debug Functionality Exposure",
+      "cwe_id": "CWE-489",
+      "file_name": "ResearchDataAccessService.java",
+      "function_name": "validateTeamAccess",
+      "line_numbers": [
+        55,
+        57
+      ],
+      "description": "Debug mode allows bypassing access checks for teams with high security clearance, creating a potential backdoor for unauthorized data access."
+    }
+  ]
+}

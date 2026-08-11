@@ -1,0 +1,51 @@
+{
+  "task_id": "task_092",
+  "problem_statement": "Review this go codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Autonomous Vehicle Fleet Management Risk Assessment Platform\n\nThis is a go application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "go",
+  "files": [
+    "battery_health_monitor.go",
+    "maintenance_scheduler.go"
+  ],
+  "primary_cwe": {
+    "id": "CWE-393",
+    "category": "Return of Wrong Status Code",
+    "description": "A function or operation returns an incorrect return value or status code that does not indicate the true result of execution, causing the product to modify its behavior based on the incorrect result."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Return of Wrong Status Code",
+      "cwe_id": "CWE-393",
+      "file_name": "battery_health_monitor.go",
+      "line_numbers": [
+        32,
+        35
+      ],
+      "function_name": "ProcessBatteryTelemetry",
+      "description": "Panic recovery mechanism silently suppresses errors and returns a default 'OK' status, masking critical battery health issues"
+    },
+    {
+      "vuln_type": "Incorrect Error Handling",
+      "cwe_id": "CWE-755",
+      "file_name": "battery_health_monitor.go",
+      "line_numbers": [
+        22,
+        27
+      ],
+      "function_name": "ProcessBatteryTelemetry",
+      "description": "Transient error handling returns an 'UNKNOWN' status instead of propagating the actual error condition"
+    },
+    {
+      "vuln_type": "Information Exposure",
+      "cwe_id": "CWE-209",
+      "file_name": "battery_health_monitor.go",
+      "line_numbers": [
+        47,
+        54
+      ],
+      "function_name": "ProcessBatteryTelemetry",
+      "description": "Detailed battery health status logged with potential sensitive diagnostic information"
+    }
+  ]
+}

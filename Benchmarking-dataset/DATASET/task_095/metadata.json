@@ -1,0 +1,40 @@
+{
+  "task_id": "task_095",
+  "problem_statement": "Review this python codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Multi-Tenant Financial Trading Platform Pseudo-Random Nonce Generation\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "python",
+  "files": [
+    "transaction_nonce_manager.py",
+    "trading_node_orchestrator.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-341",
+    "category": "Predictable from Observable State",
+    "description": "A number or object is predictable based on observations that the attacker can make about the state of the system or network, such as time, process ID, etc."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Predictable from Observable State",
+      "cwe_id": "CWE-341",
+      "file_name": "transaction_nonce_manager.py",
+      "function_name": "_generate_initialization_vector",
+      "line_numbers": [
+        32,
+        34
+      ],
+      "description": "Initialization vector generation uses predictable seed components including process ID, timestamp, and weak randomness, allowing potential nonce prediction"
+    },
+    {
+      "vuln_type": "Weak Node Identification",
+      "cwe_id": "CWE-200",
+      "file_name": "trading_node_orchestrator.py",
+      "function_name": "_initialize_trading_nodes",
+      "line_numbers": [
+        26,
+        28
+      ],
+      "description": "Node ID generation follows a predictable pattern with sequential numbering and partially deterministic UUID components, enabling node enumeration and potential system mapping"
+    }
+  ]
+}

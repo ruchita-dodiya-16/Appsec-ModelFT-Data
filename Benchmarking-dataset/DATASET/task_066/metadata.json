@@ -1,0 +1,51 @@
+{
+  "task_id": "task_066",
+  "problem_statement": "Examine this java codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: High-Frequency Trading Platform Risk Management System\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "java",
+  "files": [
+    "RiskAssessmentEngine.java",
+    "TradeExecutionManager.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-242",
+    "category": "Use of Inherently Dangerous Function",
+    "description": "The product calls a function that can never be guaranteed to work safely."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Unsafe Memory Allocation",
+      "cwe_id": "CWE-242",
+      "file_name": "RiskAssessmentEngine.java",
+      "function_name": "calculateRiskExposure",
+      "line_numbers": [
+        29,
+        31
+      ],
+      "description": "Uses native method unsafeStackAllocation() for dynamic memory allocation without proper bounds checking, risking potential stack overflow and memory corruption"
+    },
+    {
+      "vuln_type": "Integer Overflow",
+      "cwe_id": "CWE-190",
+      "file_name": "RiskAssessmentEngine.java",
+      "function_name": "calculateDynamicBufferSize",
+      "line_numbers": [
+        49,
+        51
+      ],
+      "description": "Potential integer overflow when calculating buffer size based on volatility factor, which could lead to unexpected memory allocation"
+    },
+    {
+      "vuln_type": "Deserialization of Untrusted Data",
+      "cwe_id": "CWE-502",
+      "file_name": "TradeExecutionManager.java",
+      "function_name": "calculateVolatility",
+      "line_numbers": [
+        64,
+        65
+      ],
+      "description": "Uses untrusted market data bytes to seed SecureRandom, potentially allowing manipulation of random number generation"
+    }
+  ]
+}

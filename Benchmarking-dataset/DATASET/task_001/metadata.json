@@ -1,0 +1,52 @@
+{
+  "task_id": "task_001",
+  "problem_statement": "Examine this typescript codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: High-Performance Distributed Industrial IoT Sensor Network for Smart Manufacturing\n\nThis is a typescript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "typescript",
+  "files": [
+    "fabric_endpoint_controller.ts",
+    "transaction_manager.ts",
+    "security_context.ts"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1315",
+    "category": "Improper Setting of Bus Controlling Capability in Fabric End-point",
+    "description": "The bus controller enables bits in the fabric end-point to allow responder devices to control transactions on the fabric."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Improper Bus Controlling Capability",
+      "cwe_id": "CWE-1315",
+      "file_name": "fabric_endpoint_controller.ts",
+      "line_numbers": [
+        26,
+        28
+      ],
+      "function_name": "registerDeviceEndpoint",
+      "description": "Overly permissive transaction control bit setting for third-party modules, allowing unrestricted access by setting all control bits to 1"
+    },
+    {
+      "vuln_type": "Information Leakage via Diagnostic Reporting",
+      "cwe_id": "CWE-209",
+      "file_name": "transaction_manager.ts",
+      "line_numbers": [
+        55,
+        57
+      ],
+      "function_name": "extractDeviceConfig",
+      "description": "Potential information disclosure through diagnostic report generation method that exposes detailed configuration"
+    },
+    {
+      "vuln_type": "Weak Cryptographic Secret Generation",
+      "cwe_id": "CWE-330",
+      "file_name": "security_context.ts",
+      "line_numbers": [
+        62,
+        65
+      ],
+      "function_name": "generateWeakSecretKey",
+      "description": "Predictable secret key generation using device ID prefix and timestamp, creating exploitable patterns"
+    }
+  ]
+}

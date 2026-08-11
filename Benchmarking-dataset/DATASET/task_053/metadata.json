@@ -1,0 +1,30 @@
+{
+  "task_id": "task_053",
+  "problem_statement": "Review this python codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Digital Prescription and Medical Records Synchronization Platform\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "python",
+  "files": [
+    "prescription_verification_service.py",
+    "healthcare_authentication_manager.py",
+    "distributed_system_config.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-799",
+    "category": "Improper Control of Interaction Frequency",
+    "description": "The product does not properly limit the number or frequency of interactions that it has with an actor, such as the number of incoming requests."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Improper Control of Interaction Frequency",
+      "cwe_id": "CWE-799",
+      "file_name": "prescription_verification_service.py",
+      "function_name": "_track_request_frequency",
+      "line_numbers": [
+        95,
+        103
+      ],
+      "description": "The method `_track_request_frequency()` implements a weak request frequency tracking mechanism. It uses a simple sliding window approach without strict rate limiting, allowing potential abuse by sending numerous requests within a 60-second window. The lack of comprehensive throttling enables attackers to potentially overwhelm the system by sending high-frequency prescription verification requests."
+    }
+  ]
+}

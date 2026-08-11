@@ -1,0 +1,18 @@
+{
+  "task_id": "task_058",
+  "problem_statement": "Perform a comprehensive security audit of this javascript application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Multi-Tenant Clinical Research Data Platform with Side-Channel User Enumeration\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "javascript",
+  "files": [
+    "institutional_user_registration_service.js",
+    "research_platform_utils.js",
+    "research_platform_authentication_manager.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-203",
+    "category": "Observable Discrepancy",
+    "description": "The product behaves differently or sends different responses under different circumstances in a way that is observable to an unauthorized actor, which exposes security-relevant information about the state of the product, such as whether a particular operation was successful or not."
+  },
+  "number_of_vulnerabilities": 0,
+  "vulnerabilities": []
+}

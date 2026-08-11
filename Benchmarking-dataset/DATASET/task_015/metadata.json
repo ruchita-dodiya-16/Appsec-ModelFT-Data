@@ -1,0 +1,17 @@
+{
+  "task_id": "task_015",
+  "problem_statement": "Analyze the following typescript application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Multi-Region Healthcare Data Synchronization Platform\n\nThis is a typescript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "typescript",
+  "files": [
+    "medical_record_protocol.ts",
+    "regional_sync_dispatcher.ts"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1066",
+    "category": "Missing Serialization Control Element",
+    "description": "The product contains a serializable data element that does not have an associated serialization method."
+  },
+  "number_of_vulnerabilities": 0,
+  "vulnerabilities": []
+}

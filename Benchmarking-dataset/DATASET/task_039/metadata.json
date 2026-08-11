@@ -1,0 +1,29 @@
+{
+  "task_id": "task_039",
+  "problem_statement": "Analyze the following javascript application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Scientific Computing Platform for Quantum Research Network Configuration\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "javascript",
+  "files": [
+    "quantum_network_configuration_manager.js",
+    "node_topology_validator.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1389",
+    "category": "Incorrect Parsing of Numbers with Different Radices",
+    "description": "The product parses numeric input assuming base 10 (decimal) values, but it does not account for inputs that use a different base number (radix)."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Incorrect Numeric Parsing",
+      "cwe_id": "CWE-1389",
+      "file_name": "quantum_network_configuration_manager.js",
+      "function_name": "_preprocessConfiguration",
+      "line_numbers": [
+        29,
+        30
+      ],
+      "description": "Naive parseInt with base 10 forcibly converts node IDs and priorities, ignoring potential hexadecimal/octal inputs. This can cause silent misinterpretation of node configuration, potentially leading to incorrect computational resource allocation."
+    }
+  ]
+}

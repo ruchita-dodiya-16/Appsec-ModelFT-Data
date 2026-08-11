@@ -1,0 +1,18 @@
+{
+  "task_id": "task_043",
+  "problem_statement": "Examine this java codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Cybersecurity Log Normalization in Distributed Network Monitoring Platform\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "java",
+  "files": [
+    "LogNormalizationService.java",
+    "LogConfigurationManager.java",
+    "NetworkSecurityEventMonitor.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-185",
+    "category": "Incorrect Regular Expression",
+    "description": "The product specifies a regular expression in a way that causes data to be improperly matched or compared."
+  },
+  "number_of_vulnerabilities": 0,
+  "vulnerabilities": []
+}

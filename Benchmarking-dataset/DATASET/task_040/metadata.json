@@ -1,0 +1,29 @@
+{
+  "task_id": "task_040",
+  "problem_statement": "Perform a comprehensive security audit of this python application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Multi-Tenant Healthcare Data Aggregation Platform\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "tenant_onboarding_manager.py",
+    "identity_authentication_service.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1188",
+    "category": "Initialization of a Resource with an Insecure Default",
+    "description": "The product initializes or sets a resource with a default that is intended to be changed by the product's installer, administrator, or maintainer, but the default is not secure."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Insecure Default Configuration",
+      "cwe_id": "CWE-1188",
+      "file_name": "tenant_onboarding_manager.py",
+      "function_name": "_generate_default_credentials",
+      "line_numbers": [
+        33,
+        37
+      ],
+      "description": "The system generates default credentials using a predictable pattern based on tenant ID and timestamp. This allows potential attackers to systematically guess or brute-force initial administrative credentials. The vulnerability stems from using a deterministic method to create default passwords that are intended to be changed but often are not."
+    }
+  ]
+}

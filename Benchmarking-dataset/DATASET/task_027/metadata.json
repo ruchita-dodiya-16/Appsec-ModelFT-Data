@@ -1,0 +1,17 @@
+{
+  "task_id": "task_027",
+  "problem_statement": "Perform a comprehensive security audit of this javascript application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Multi-Tenant Cloud Data Anonymization Platform with Misconfigured Path Resolution\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "javascript",
+  "files": [
+    "org-config-resolver.js",
+    "anonymization-transformer.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1289",
+    "category": "Improper Validation of Unsafe Equivalence in Input",
+    "description": "The product receives an input value that is used as a resource identifier or other type of reference, but it does not validate or incorrectly validates that the input is equivalent to a potentially-unsafe value."
+  },
+  "number_of_vulnerabilities": 0,
+  "vulnerabilities": []
+}

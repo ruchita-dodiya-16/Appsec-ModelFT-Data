@@ -1,0 +1,44 @@
+{
+  "task_id": "task_069",
+  "problem_statement": "Analyze the following java application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Large-Scale Financial Trading Platform Risk Analysis Engine\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "java",
+  "files": [
+    "RiskAssessmentEngine.java",
+    "TradingRiskOrchestrator.java",
+    "RiskConfigurationManager.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-489",
+    "category": "Active Debug Code",
+    "description": "The product is released with debugging code still enabled or active."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Active Debug Code Exposure",
+      "cwe_id": "CWE-489",
+      "file_name": "RiskAssessmentEngine.java",
+      "line_numbers": [
+        8,
+        9,
+        23,
+        41,
+        67
+      ],
+      "function_name": "initializeDebugCapture",
+      "description": "Continuous debug logging with DEVELOPMENT_MODE and DebugConfiguration kept active in production, exposing sensitive internal computational details and system configuration"
+    },
+    {
+      "vuln_type": "Sensitive Information Disclosure",
+      "cwe_id": "CWE-200",
+      "file_name": "RiskConfigurationManager.java",
+      "line_numbers": [
+        45,
+        51
+      ],
+      "function_name": "processConfigLine",
+      "description": "Unsafe configuration parsing allowing dynamic type conversion and configuration injection, potentially exposing internal system configuration and secrets"
+    }
+  ]
+}

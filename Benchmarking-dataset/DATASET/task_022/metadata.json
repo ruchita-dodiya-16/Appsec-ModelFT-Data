@@ -1,0 +1,40 @@
+{
+  "task_id": "task_022",
+  "problem_statement": "Analyze the following python application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Real-Time Supply Chain Performance Analytics Platform\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "python",
+  "files": [
+    "performance_query_optimizer.py",
+    "logistics_analytics_processor.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1094",
+    "category": "Excessive Index Range Scan for a Data Resource",
+    "description": "The product contains an index range scan for a large data table, but the scan can cover a large number of rows."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Excessive Index Range Scan",
+      "cwe_id": "CWE-1094",
+      "file_name": "performance_query_optimizer.py",
+      "function_name": "execute_performance_query",
+      "line_numbers": [
+        42,
+        46
+      ],
+      "description": "The query lacks strict row count limitations, allowing potential database performance exhaustion through wide date ranges and unlimited row retrieval. The validate_date_range method provides only minimal protection, permitting queries that could scan millions of rows."
+    },
+    {
+      "vuln_type": "Potential Information Leakage",
+      "cwe_id": "CWE-209",
+      "file_name": "logistics_analytics_processor.py",
+      "function_name": "export_analytics_report",
+      "line_numbers": [
+        75,
+        78
+      ],
+      "description": "The export method includes minimal path validation, potentially allowing path traversal. Additionally, the JSON serialization of detailed performance metrics could expose sensitive internal performance calculations."
+    }
+  ]
+}

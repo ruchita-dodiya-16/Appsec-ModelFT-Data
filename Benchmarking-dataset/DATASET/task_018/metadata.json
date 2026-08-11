@@ -1,0 +1,41 @@
+{
+  "task_id": "task_018",
+  "problem_statement": "Review this python codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Healthcare Data Anonymization Platform with Machine Learning Integration\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "patient_data_validator.py",
+    "ml_feature_processor.py",
+    "healthcare_anonymization_service.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-179",
+    "category": "Incorrect Behavior Order: Early Validation",
+    "description": "The product validates input before applying protection mechanisms that modify the input, which could allow an attacker to bypass the validation via dangerous inputs that only arise after the modification."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Early Validation Bypass",
+      "cwe_id": "CWE-179",
+      "file_name": "patient_data_validator.py",
+      "function_name": "sanitize_extended_attributes",
+      "line_numbers": [
+        44,
+        51
+      ],
+      "description": "The sanitize_extended_attributes method allows recursive processing of nested dictionaries, which can bypass initial validation constraints. An attacker could potentially inject complex nested data structures that modify the validation behavior after the initial schema check."
+    },
+    {
+      "vuln_type": "Dynamic Feature Mapping Code Injection",
+      "cwe_id": "CWE-94",
+      "file_name": "ml_feature_processor.py",
+      "function_name": "_dynamic_encoding_fallback",
+      "line_numbers": [
+        71,
+        78
+      ],
+      "description": "The _dynamic_encoding_fallback method uses dynamic type conversion and hashing, which could potentially allow an attacker to manipulate feature encoding by providing carefully crafted input that triggers unexpected type handling or hash collisions."
+    }
+  ]
+}

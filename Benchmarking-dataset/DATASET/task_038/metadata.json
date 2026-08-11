@@ -1,0 +1,18 @@
+{
+  "task_id": "task_038",
+  "problem_statement": "Perform a comprehensive security audit of this python application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Multi-Tenant Healthcare Data Anonymization Platform\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "demographic_anonymizer.py",
+    "healthcare_data_processor.py",
+    "privacy_policy_validator.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-182",
+    "category": "Collapse of Data into Unsafe Value",
+    "description": "The product filters data in a way that causes it to be reduced or \"collapsed\" into an unsafe value that violates an expected security property."
+  },
+  "number_of_vulnerabilities": 0,
+  "vulnerabilities": []
+}

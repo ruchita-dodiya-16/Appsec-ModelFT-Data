@@ -1,0 +1,30 @@
+{
+  "task_id": "task_009",
+  "problem_statement": "Review this python codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Multi-Tenant Healthcare Data Analytics Platform with Dynamic Role Elevation\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "research_authorization_manager.py",
+    "federated_research_query_processor.py",
+    "healthcare_research_platform.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-270",
+    "category": "Privilege Context Switching Error",
+    "description": "The product does not properly manage privileges while it is switching between different contexts that have different privileges or spheres of control."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Privilege Context Switching Error",
+      "cwe_id": "CWE-270",
+      "file_name": "research_authorization_manager.py",
+      "line_numbers": [
+        41,
+        48
+      ],
+      "function_name": "request_permission_elevation",
+      "description": "The permission elevation request tracking does not fully validate or reset previous permission contexts. This allows potential privilege retention beyond the intended scope, enabling an attacker to maintain elevated permissions through improper context management."
+    }
+  ]
+}

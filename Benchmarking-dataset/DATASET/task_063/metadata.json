@@ -1,0 +1,29 @@
+{
+  "task_id": "task_063",
+  "problem_statement": "Perform a comprehensive security audit of this python application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Healthcare Claims Processing Microservices Architecture with Sensitive Diagnostic Logging\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "python",
+  "files": [
+    "claim_validation_service.py",
+    "claim_routing_manager.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-210",
+    "category": "Self-generated Error Message Containing Sensitive Information",
+    "description": "The product identifies an error condition and creates its own diagnostic or error messages that contain sensitive information."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Sensitive Information Disclosure in Error Logging",
+      "cwe_id": "CWE-210",
+      "file_name": "claim_validation_service.py",
+      "function_name": "validate_claim",
+      "line_numbers": [
+        51,
+        55
+      ],
+      "description": "Error handling mechanism logs extremely detailed error messages containing sensitive patient information, including patient ID and provider NPI. This could lead to unintended exposure of personally identifiable healthcare information during error conditions."
+    }
+  ]
+}

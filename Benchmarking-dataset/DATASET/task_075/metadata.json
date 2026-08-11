@@ -1,0 +1,30 @@
+{
+  "task_id": "task_075",
+  "problem_statement": "Examine this typescript codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Real-Time Medical Device Telemetry and Remote Monitoring Platform\n\nThis is a typescript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "typescript",
+  "files": [
+    "medical-device-synchronization-service.ts",
+    "device-configuration-types.ts",
+    "telemetry-logging-manager.ts"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1088",
+    "category": "Synchronous Access of Remote Resource without Timeout",
+    "description": "The code has a synchronous call to a remote resource, but there is no timeout for the call, or the timeout is set to infinite."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Synchronous Remote Resource Access without Timeout",
+      "cwe_id": "CWE-1088",
+      "file_name": "medical-device-synchronization-service.ts",
+      "function_name": "retrieveTreatmentProtocol",
+      "line_numbers": [
+        22,
+        28
+      ],
+      "description": "Axios GET request made without explicit timeout configuration, potentially causing indefinite blocking during remote database synchronization. This could prevent timely medical device configuration updates and compromise real-time monitoring capabilities."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "task_id": "task_035",
+  "problem_statement": "Review this python codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: High-Performance Financial Trading Platform Privilege Escalation Risk\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "python",
+  "files": [
+    "transaction_privilege_manager.py",
+    "high_frequency_trader.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-273",
+    "category": "Improper Check for Dropped Privileges",
+    "description": "The product attempts to drop privileges but does not check or incorrectly checks to see if the drop succeeded."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Improper Privilege Management",
+      "cwe_id": "CWE-273",
+      "file_name": "transaction_privilege_manager.py",
+      "function_name": "drop_privileges",
+      "line_numbers": [
+        55,
+        59
+      ],
+      "description": "The drop_privileges() method attempts to reduce privileges but does not comprehensively verify the privilege reduction. On certain system configurations, the setuid() call might silently fail, leaving the process with elevated permissions."
+    },
+    {
+      "vuln_type": "Information Disclosure",
+      "cwe_id": "CWE-200",
+      "file_name": "high_frequency_trader.py",
+      "function_name": "_stream_market_data",
+      "line_numbers": [
+        28,
+        30,
+        38
+      ],
+      "description": "Thread-local storage is used without proper sanitization, potentially exposing sensitive trading session information. The session_id is stored and transmitted without adequate protection, creating a potential information leakage vector."
+    }
+  ]
+}

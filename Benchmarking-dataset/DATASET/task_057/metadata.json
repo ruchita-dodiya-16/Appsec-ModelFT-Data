@@ -1,0 +1,41 @@
+{
+  "task_id": "task_057",
+  "problem_statement": "Review this javascript codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Multi-Cloud IoT Device Fleet Management Platform\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "javascript",
+  "files": [
+    "device_state_orchestrator.js",
+    "cloud_protocol_adapter.js",
+    "device_config_manager.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-437",
+    "category": "Incomplete Model of Endpoint Features",
+    "description": "A product acts as an intermediary or monitor between two or more endpoints, but it does not have a complete model of an endpoint's features, behaviors, or state, potentially causing the product to perform incorrect actions based on this incomplete model."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Incomplete Model of Endpoint Features",
+      "cwe_id": "CWE-437",
+      "file_name": "device_state_orchestrator.js",
+      "function_name": "_validateStateTransition",
+      "line_numbers": [
+        35,
+        41
+      ],
+      "description": "The state transition validation method (_validateStateTransition) lacks comprehensive device-specific state constraint checks. It provides an oversimplified validation that only checks if the device is not in 'ACTIVE' mode for firmware updates, potentially allowing unsafe state transitions in complex industrial systems."
+    },
+    {
+      "vuln_type": "Unsafe Dynamic Method Invocation",
+      "cwe_id": "CWE-470",
+      "file_name": "cloud_protocol_adapter.js",
+      "function_name": "sendCommand",
+      "line_numbers": [
+        13,
+        17
+      ],
+      "description": "The sendCommand method dynamically constructs and invokes method names based on an unsanitized cloud provider name. This could potentially allow an attacker to manipulate the method name, leading to unintended method execution or remote code execution if additional sanitization is not implemented."
+    }
+  ]
+}

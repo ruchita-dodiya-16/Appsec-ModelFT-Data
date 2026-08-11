@@ -1,0 +1,29 @@
+{
+  "task_id": "task_059",
+  "problem_statement": "Analyze the following javascript application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Cloud-Based Medical Treatment Authorization Platform\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "javascript",
+  "files": [
+    "treatment_authorization_cache_manager.js",
+    "treatment_authorization_service.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-642",
+    "category": "External Control of Critical State Data",
+    "description": "The product stores security-critical state information about its users, or the product itself, in a location that is accessible to unauthorized actors."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "External Control of Critical State Data",
+      "cwe_id": "CWE-642",
+      "file_name": "treatment_authorization_cache_manager.js",
+      "line_numbers": [
+        14,
+        17
+      ],
+      "function_name": "constructor",
+      "description": "Redis configuration allows weak default password and potentially unsecured network access, enabling external manipulation of treatment authorization states. The default configuration permits easy unauthorized access to critical medical treatment tokens."
+    }
+  ]
+}

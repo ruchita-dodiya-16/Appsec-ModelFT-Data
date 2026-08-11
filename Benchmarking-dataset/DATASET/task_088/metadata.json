@@ -1,0 +1,17 @@
+{
+  "task_id": "task_088",
+  "problem_statement": "Perform a comprehensive security audit of this javascript application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Multi-Tenant Healthcare Analytics Platform with Credential Mismanagement\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "javascript",
+  "files": [
+    "research_credential_manager.js",
+    "research_data_processor.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-312",
+    "category": "Cleartext Storage of Sensitive Information",
+    "description": "The product stores sensitive information in cleartext within a resource that might be accessible to another control sphere."
+  },
+  "number_of_vulnerabilities": 0,
+  "vulnerabilities": []
+}

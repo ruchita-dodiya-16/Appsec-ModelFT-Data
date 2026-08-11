@@ -1,0 +1,41 @@
+{
+  "task_id": "task_089",
+  "problem_statement": "Analyze the following typescript application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Multi-Tenant Cloud Data Lake Platform with Role Delegation\n\nThis is a typescript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "typescript",
+  "files": [
+    "role-delegation-manager.ts",
+    "tenant-configuration-service.ts",
+    "data-lake-orchestrator.ts"
+  ],
+  "primary_cwe": {
+    "id": "CWE-673",
+    "category": "External Influence of Sphere Definition",
+    "description": "The product does not prevent the definition of control spheres from external actors."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "External Influence of Sphere Definition",
+      "cwe_id": "CWE-673",
+      "file_name": "role-delegation-manager.ts",
+      "function_name": "defineRole",
+      "line_numbers": [
+        25,
+        29
+      ],
+      "description": "Insufficient validation of role creation allows potential circular references and unrestricted role definition, enabling attackers to manipulate permission inheritance through weak circular reference detection"
+    },
+    {
+      "vuln_type": "Unsafe Metadata Processing",
+      "cwe_id": "CWE-915",
+      "file_name": "tenant-configuration-service.ts",
+      "function_name": "processTenantMetadata",
+      "line_numbers": [
+        36,
+        47
+      ],
+      "description": "Recursive, unconstrained metadata merging allows potential object injection and unintended attribute manipulation through dynamic attribute processing"
+    }
+  ]
+}

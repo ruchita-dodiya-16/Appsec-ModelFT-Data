@@ -1,0 +1,52 @@
+{
+  "task_id": "task_051",
+  "problem_statement": "Perform a comprehensive security audit of this python application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Cloud-Native Workflow Orchestration Platform with Dynamic Configuration Injection\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "workflow_configuration_manager.py",
+    "workflow_execution_engine.py",
+    "workflow_template_registry.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-15",
+    "category": "External Control of System or Configuration Setting",
+    "description": "One or more system settings or configuration elements can be externally controlled by a user."
+  },
+  "number_of_vulnerabilities": 3,
+  "vulnerabilities": [
+    {
+      "vuln_type": "External Control of System Configuration",
+      "cwe_id": "CWE-15",
+      "file_name": "workflow_configuration_manager.py",
+      "function_name": "generate_workflow_config",
+      "line_numbers": [
+        32,
+        35
+      ],
+      "description": "Unsafe configuration merging allows arbitrary system parameter injection through user-provided custom environment configuration, potentially modifying runtime settings"
+    },
+    {
+      "vuln_type": "Command Injection",
+      "cwe_id": "CWE-78",
+      "file_name": "workflow_execution_engine.py",
+      "function_name": "execute_workflow_step",
+      "line_numbers": [
+        54,
+        57
+      ],
+      "description": "Allows command execution through workflow configuration with potential shell=True, enabling remote code execution"
+    },
+    {
+      "vuln_type": "Metadata Injection",
+      "cwe_id": "CWE-94",
+      "file_name": "workflow_template_registry.py",
+      "function_name": "register_workflow_template",
+      "line_numbers": [
+        38,
+        41
+      ],
+      "description": "Weak template validation allows insertion of arbitrary metadata that could be processed or interpreted by the system, potentially leading to code injection"
+    }
+  ]
+}

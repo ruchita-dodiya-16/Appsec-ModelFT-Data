@@ -1,0 +1,40 @@
+{
+  "task_id": "task_034",
+  "problem_statement": "Review this typescript codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Global Medical Research Network Authentication System\n\nThis is a typescript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "typescript",
+  "files": [
+    "research_identity_provider.ts",
+    "institution_authorization_manager.ts"
+  ],
+  "primary_cwe": {
+    "id": "CWE-263",
+    "category": "Password Aging with Long Expiration",
+    "description": "The product supports password aging, but the expiration period is too long."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Long Password Expiration",
+      "cwe_id": "CWE-263",
+      "file_name": "research_identity_provider.ts",
+      "line_numbers": [
+        13,
+        14
+      ],
+      "function_name": "ResearchIdentityProvider",
+      "description": "Password expiration set to 365 days, creating extended window for potential unauthorized access to sensitive medical research data"
+    },
+    {
+      "vuln_type": "Weak Password Reset",
+      "cwe_id": "CWE-620",
+      "file_name": "research_identity_provider.ts",
+      "line_numbers": [
+        75,
+        80
+      ],
+      "function_name": "resetPasswordWithoutStrictValidation",
+      "description": "Password reset method allows bypassing security checks with a boolean flag, potentially enabling unauthorized credential modification"
+    }
+  ]
+}

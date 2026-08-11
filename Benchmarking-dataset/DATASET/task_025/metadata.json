@@ -1,0 +1,30 @@
+{
+  "task_id": "task_025",
+  "problem_statement": "Examine this php codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Automotive Electronic Control Unit (ECU) Firmware Configuration Security Bypass\n\nThis is a php application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "php",
+  "files": [
+    "ECUConfigurationManager.php",
+    "ECUDiagnosticsLogger.php",
+    "ECUFirmwareController.php"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1231",
+    "category": "Improper Prevention of Lock Bit Modification",
+    "description": "The product uses a trusted lock bit for restricting access to registers, address regions, or other resources, but the product does not prevent the value of the lock bit from being modified after it has been set."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Weak Lock Bit Protection",
+      "cwe_id": "CWE-1231",
+      "file_name": "ECUConfigurationManager.php",
+      "function_name": "modifyLockBit",
+      "line_numbers": [
+        87,
+        88
+      ],
+      "description": "The modifyLockBit method allows direct manipulation of the lock bit without robust hardware-level protection, enabling unauthorized configuration changes by simply bypassing the lock mechanism."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "task_id": "task_076",
+  "problem_statement": "Examine this java codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Smart Factory Equipment Control Platform with Insecure Token Management\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "java",
+  "files": [
+    "EquipmentAuthenticationManager.java",
+    "EquipmentControlService.java",
+    "SemiconductorFactorySimulator.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-294",
+    "category": "Authentication Bypass by Capture-replay",
+    "description": "A capture-replay flaw exists when the design of the product makes it possible for a malicious user to sniff network traffic and bypass authentication by replaying it to the server in question to the same effect as the original message (or with minor changes)."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Authentication Bypass (Capture-Replay)",
+      "cwe_id": "CWE-294",
+      "file_name": "EquipmentAuthenticationManager.java",
+      "line_numbers": [
+        44,
+        51
+      ],
+      "function_name": "generateAuthToken",
+      "description": "Weak token generation with predictable nonce, static secret key, and 24-hour validity allows token replay attacks. The generatePredictableNonce method uses station ID as a seed, making nonce generation predictable and enabling potential token capture and replay."
+    },
+    {
+      "vuln_type": "Insufficient Authorization Check",
+      "cwe_id": "CWE-285",
+      "file_name": "EquipmentControlService.java",
+      "line_numbers": [
+        51,
+        57
+      ],
+      "function_name": "executeControlCommand",
+      "description": "Token validation relies solely on EquipmentAuthenticationManager.validateToken(), which lacks robust replay protection. This allows an attacker to capture and reuse a valid token to execute unauthorized commands across different equipment stations."
+    }
+  ]
+}

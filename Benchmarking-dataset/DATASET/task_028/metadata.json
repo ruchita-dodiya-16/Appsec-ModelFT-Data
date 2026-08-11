@@ -1,0 +1,29 @@
+{
+  "task_id": "task_028",
+  "problem_statement": "Examine this python codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: High-Performance Trading Analytics Platform with Dynamic Result Caching\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "easy",
+  "language": "python",
+  "files": [
+    "trading_signal_generator.py",
+    "market_analysis_engine.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-562",
+    "category": "Return of Stack Variable Address",
+    "description": "A function returns the address of a stack variable, which will cause unintended program behavior, typically in the form of a crash."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Return of Stack Variable Address",
+      "cwe_id": "CWE-562",
+      "file_name": "trading_signal_generator.py",
+      "function_name": "generate_trading_signal",
+      "line_numbers": [
+        39,
+        40
+      ],
+      "description": "The generate_trading_signal method creates a stack-allocated TradingSignal and returns it directly, which can lead to memory corruption in multi-threaded scenarios. When the function returns, the stack-based signal becomes invalid, but the returned reference might still be used by other threads."
+    }
+  ]
+}

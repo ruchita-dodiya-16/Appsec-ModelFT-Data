@@ -1,0 +1,30 @@
+{
+  "task_id": "task_010",
+  "problem_statement": "Analyze the following java application and identify all security vulnerabilities present in the codebase. For each vulnerability found, specify the file name, line numbers, vulnerability type, and provide a brief explanation of the security risk.\n\nApplication: Clinical Research Platform with Cross-Role Data Access Vulnerability\n\nThis is a java application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "java",
+  "files": [
+    "CollaborationRequestManager.java",
+    "UserRoleValidator.java",
+    "ResearchDataAccessController.java"
+  ],
+  "primary_cwe": {
+    "id": "CWE-268",
+    "category": "Privilege Chaining",
+    "description": "Two distinct privileges, roles, capabilities, or rights can be combined in a way that allows an entity to perform unsafe actions that would not be allowed without that combination."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Privilege Chaining",
+      "cwe_id": "CWE-268",
+      "file_name": "CollaborationRequestManager.java",
+      "function_name": "determineAllowedFields",
+      "line_numbers": [
+        32,
+        39
+      ],
+      "description": "The method expands field access when both ResearchAnalyst and ExternalCollaboration roles are present, creating a privilege chaining vulnerability that allows access to additional sensitive fields not intended by individual role permissions."
+    }
+  ]
+}

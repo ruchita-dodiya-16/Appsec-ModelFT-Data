@@ -1,0 +1,30 @@
+{
+  "task_id": "task_067",
+  "problem_statement": "Examine this javascript codebase and detect any security vulnerabilities. Report each finding with: (1) file name, (2) line number(s), (3) vulnerability type, (4) severity assessment, and (5) brief description of the issue.\n\nApplication: Medical Device Remote Management Platform with Cloud Integration\n\nThis is a javascript application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "javascript",
+  "files": [
+    "legacy_auth_gateway_middleware.js",
+    "medical_device_config_service.js",
+    "medical_device_registry.js"
+  ],
+  "primary_cwe": {
+    "id": "CWE-305",
+    "category": "Authentication Bypass by Primary Weakness",
+    "description": "The authentication algorithm is sound, but the implemented mechanism can be bypassed as the result of a separate weakness that is primary to the authentication error."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Authentication Bypass",
+      "cwe_id": "CWE-305",
+      "file_name": "legacy_auth_gateway_middleware.js",
+      "function_name": "_legacyAuthenticationFlow",
+      "line_numbers": [
+        45,
+        53
+      ],
+      "description": "In legacy integration mode, the authentication mechanism allows bypassing multi-factor authentication by manipulating legacy token headers. The method silently accepts legacy tokens with minimal validation, skipping critical multi-factor checks."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "task_id": "task_019",
+  "problem_statement": "Review this python codebase for security issues. Your task is to find and document any vulnerabilities, including their exact locations (file and line numbers), the type of vulnerability (e.g., SQL Injection, XSS, IDOR), and the potential impact.\n\nApplication: Healthcare Claims Interoperability Platform\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "python",
+  "files": [
+    "record_query_processor.py",
+    "distributed_database_connector.py",
+    "authentication_manager.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-652",
+    "category": "Improper Neutralization of Data within XQuery Expressions ('XQuery Injection')",
+    "description": "The product uses external input to dynamically construct an XQuery expression used to retrieve data from an XML database, but it does not neutralize or incorrectly neutralizes that input. This allows an attacker to control the structure of the query."
+  },
+  "number_of_vulnerabilities": 1,
+  "vulnerabilities": [
+    {
+      "vuln_type": "XQuery Injection",
+      "cwe_id": "CWE-652",
+      "file_name": "record_query_processor.py",
+      "function_name": "generate_xquery_for_patient_records",
+      "line_numbers": [
+        38,
+        39,
+        42,
+        43
+      ],
+      "description": "Direct interpolation of user-supplied search parameters into XQuery without proper sanitization. Attackers can manipulate query conditions to extract unauthorized records or modify database contents by crafting malicious XQuery fragments."
+    }
+  ]
+}

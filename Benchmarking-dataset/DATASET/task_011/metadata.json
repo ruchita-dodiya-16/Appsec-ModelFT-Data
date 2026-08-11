@@ -1,0 +1,40 @@
+{
+  "task_id": "task_011",
+  "problem_statement": "Perform a comprehensive security audit of this python application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Medical IoT Surgical Robot Control System with Distributed Redundant Computing\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "medium",
+  "language": "python",
+  "files": [
+    "surgical_node_coordinator.py",
+    "surgical_sensor_validator.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1334",
+    "category": "Unauthorized Error Injection Can Degrade Hardware Redundancy",
+    "description": "An unauthorized agent can inject errors into a redundant block to deprive the system of redundancy or put the system in a degraded operating mode."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Unauthorized Error Injection",
+      "cwe_id": "CWE-1334",
+      "file_name": "surgical_node_coordinator.py",
+      "function_name": "calculate_consensus_hash",
+      "line_numbers": [
+        30,
+        34
+      ],
+      "description": "Weak hash generation using MD5 allows potential computational result manipulation, enabling unauthorized error injection into the consensus mechanism. By crafting specific input values, an attacker could force computational block validation failures."
+    },
+    {
+      "vuln_type": "Predictable Sensor Calibration",
+      "cwe_id": "CWE-191",
+      "file_name": "surgical_sensor_validator.py",
+      "function_name": "_generate_calibration_offset",
+      "line_numbers": [
+        35,
+        41
+      ],
+      "description": "Predictable random seed generation for sensor calibration offsets allows potential sensor data manipulation. The use of time-based seeding with limited entropy makes the offset generation potentially predictable, enabling an attacker to estimate or reproduce calibration variations."
+    }
+  ]
+}

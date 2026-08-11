@@ -1,0 +1,40 @@
+{
+  "task_id": "task_017",
+  "problem_statement": "Perform a comprehensive security audit of this python application. Identify all security flaws, specify the vulnerable code locations with file names and line numbers, classify each vulnerability by type/CWE, and explain how each could be exploited.\n\nApplication: Large-Scale Machine Learning Model Configuration Management Platform\n\nThis is a python application with multiple files. Analyze all files carefully as vulnerabilities may span across different modules.",
+  "complexity": "hard",
+  "language": "python",
+  "files": [
+    "ml_config_interpreter.py",
+    "distributed_model_orchestrator.py"
+  ],
+  "primary_cwe": {
+    "id": "CWE-1114",
+    "category": "Inappropriate Whitespace Style",
+    "description": "The source code contains whitespace that is inconsistent across the code or does not follow expected standards for the product."
+  },
+  "number_of_vulnerabilities": 2,
+  "vulnerabilities": [
+    {
+      "vuln_type": "Whitespace Inconsistency",
+      "cwe_id": "CWE-1114",
+      "file_name": "ml_config_interpreter.py",
+      "function_name": "_normalize_whitespace",
+      "line_numbers": [
+        25,
+        30
+      ],
+      "description": "The whitespace normalization method silently modifies configuration strings, potentially altering semantic meaning through inconsistent space reduction and preservation. The conditional whitespace reduction based on line length and word count can cause subtle configuration parsing variations."
+    },
+    {
+      "vuln_type": "Parsing Complexity Exploit",
+      "cwe_id": "CWE-20",
+      "file_name": "ml_config_interpreter.py",
+      "function_name": "_parse_value",
+      "line_numbers": [
+        78,
+        89
+      ],
+      "description": "The value parsing method uses an overly permissive parsing strategy that can misinterpret nested configurations. By allowing implicit type conversions and nested parsing, the method might produce unexpected results or silently transform configuration values."
+    }
+  ]
+}
